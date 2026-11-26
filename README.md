@@ -1,8 +1,19 @@
 # 群栖（Agent Flock）
 
+[![CI](https://github.com/also051/agentflock/actions/workflows/ci.yml/badge.svg)](https://github.com/also051/agentflock/actions/workflows/ci.yml)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20NC%201.0.0-blue.svg)](LICENSE)
+
 > 跑在自己电脑上的「AI 群聊」：把 Claude Code、Codex 这类命令行 Agent 当成群成员，你在手机或浏览器里 @ 它，它就在你的电脑上真正执行任务——读代码、改文件、跑命令，过程实时显示在聊天窗口里。
 
 不是又一个 LLM 应用，而是一层**自托管的 Agent 通讯层**：不接第三方云、不传 API Key、不把项目上传到任何服务器。数据就是你本机的一个 SQLite 文件。
+
+<p align="center">
+  <img src="docs/images/desktop.png" alt="桌面端：房间列表、对话、成员面板" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/images/mobile.png" alt="手机端：秘书拆解任务并派给子 Agent" width="320">
+</p>
 
 ---
 

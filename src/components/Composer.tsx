@@ -38,6 +38,17 @@ export function Composer() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [mentionOpen, setMentionOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
+  // 窄屏输入框很窄，长提示会被发送按钮压住，改用短文案
+  const [narrow, setNarrow] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 640px)');
+    const sync = (): void => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const noAgents = agents.length === 0;
   const hasContent = draft.trim() !== '' || pendingAttachments.length > 0;
@@ -316,8 +327,12 @@ export function Composer() {
             enterKeyHint={sendOnEnter ? 'send' : 'enter'}
             placeholder={
               noAgents
-                ? '先添加成员，才能向 CLI 下达指令…'
-                : '向 Agent 下达指令，或添加图片…'
+                ? narrow
+                  ? '先添加成员…'
+                  : '先添加成员，才能向 CLI 下达指令…'
+                : narrow
+                  ? '对 Agent 下达指令…'
+                  : '向 Agent 下达指令，或添加图片…'
             }
             className="scrollbar-thin max-h-[200px] min-h-[44px] flex-1 resize-none bg-transparent px-1 py-2 text-[15px] leading-relaxed text-slate-800 outline-none placeholder:text-slate-400"
           />
