@@ -3,6 +3,8 @@
 [![CI](https://github.com/also051/agentflock/actions/workflows/ci.yml/badge.svg)](https://github.com/also051/agentflock/actions/workflows/ci.yml)
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20NC%201.0.0-blue.svg)](LICENSE)
 
+**中文** | [English](README.en.md)
+
 > 跑在自己电脑上的「AI 群聊」：把 Claude Code、Codex 这类命令行 Agent 当成群成员，你在手机或浏览器里 @ 它，它就在你的电脑上真正执行任务——读代码、改文件、跑命令，过程实时显示在聊天窗口里。
 
 不是又一个 LLM 应用，而是一层**自托管的 Agent 通讯层**：不接第三方云、不传 API Key、不把项目上传到任何服务器。数据就是你本机的一个 SQLite 文件。
@@ -173,6 +175,14 @@ android/     Capacitor Android 原生壳
 - [总助与提案设计](docs/global-secretary-plan.md)
 - [移动端与原生壳方案](docs/mobile-native-plan.md)
 - [鉴权设计](docs/tailscale-auth-design.md)
+
+## 参与贡献
+
+**Issue 与 Pull Request 中英文都可以**（Issues and PRs in English or Chinese are both welcome）。
+
+- 本地开发、提交前自查（`tsc --noEmit` / `npm run build` / `test:phase0`）见 [CONTRIBUTING.md](CONTRIBUTING.md)；
+- 安全相关问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要开公开 issue；
+- 英文说明见 [README.en.md](README.en.md)。
 
 ## 许可证
 
