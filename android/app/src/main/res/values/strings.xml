@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Agent 群</string>
-    <string name="title_activity_main">Agent 群</string>
+    <string name="app_name">群栖</string>
+    <string name="title_activity_main">群栖</string>
     <string name="package_name">com.agentgroup.app</string>
     <string name="custom_url_scheme">com.agentgroup.app</string>
 </resources>

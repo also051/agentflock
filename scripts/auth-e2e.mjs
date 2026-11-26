@@ -13,7 +13,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const PORT = 8920;
-const dataDir = mkdtempSync(path.join(tmpdir(), 'agent-group-auth-'));
+const dataDir = mkdtempSync(path.join(tmpdir(), 'agentflock-auth-'));
 const fakeWhois = path.join(ROOT, 'scripts', 'fake-whois.mjs');
 const TEST_BRIDGE_TOKEN = '0123456789abcdef'.repeat(3);
 

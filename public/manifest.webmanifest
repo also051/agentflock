@@ -1,7 +1,7 @@
 {
-  "name": "Agent 群",
-  "short_name": "Agent群",
-  "description": "自托管的 Agent 群：手机/电脑与本机 CLI Agent 远程协作。",
+  "name": "群栖",
+  "short_name": "群栖",
+  "description": "自托管的群栖：手机/电脑与本机 CLI Agent 远程协作。",
   "lang": "zh-CN",
   "dir": "ltr",
   "display": "standalone",

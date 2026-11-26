@@ -10,7 +10,7 @@ const file = `C:/ai聊天软件/scripts/clarify-e2e-${tag}.txt`;
 
 async function send(content) {
   const rooms = await (await fetch(`${B}/rooms`)).json();
-  const room = rooms.find((r) => r.title === 'Agent 群') ?? rooms[0];
+  const room = rooms.find((r) => r.title === '群栖') ?? rooms[0];
   const res = await fetch(`${B}/rooms/${room.id}/messages`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

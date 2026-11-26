@@ -111,7 +111,7 @@ export default function App() {
       {loading && (
         <div className="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-3 bg-slate-100/70 backdrop-blur-[2px]">
           <Loader2 className="h-7 w-7 animate-spin text-indigo-500" />
-          <p className="text-xs text-slate-500">正在同步 Agent 群…</p>
+          <p className="text-xs text-slate-500">正在同步群栖…</p>
         </div>
       )}
     </div>

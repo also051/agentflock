@@ -12,8 +12,8 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const PORT = 8904;
 const BASE = `http://127.0.0.1:${PORT}`;
-const dataDir = mkdtempSync(path.join(tmpdir(), 'agent-group-bridge-'));
-const mcpDir = mkdtempSync(path.join(tmpdir(), 'agent-group-bridge-mcp-'));
+const dataDir = mkdtempSync(path.join(tmpdir(), 'agentflock-bridge-'));
+const mcpDir = mkdtempSync(path.join(tmpdir(), 'agentflock-bridge-mcp-'));
 const TEST_BRIDGE_TOKEN = '0123456789abcdef'.repeat(3);
 
 let passed = 0;

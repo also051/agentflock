@@ -16,7 +16,7 @@ const ROOT = process.cwd();
 const PORT = 8916;
 const BASE = `http://127.0.0.1:${PORT}/api`;
 const EMBEDDING_URL = (process.env.AGENT_EMBEDDING_URL ?? 'http://127.0.0.1:8081').replace(/\/+$/, '');
-const dataDir = mkdtempSync(path.join(tmpdir(), 'agent-group-semantic-'));
+const dataDir = mkdtempSync(path.join(tmpdir(), 'agentflock-semantic-'));
 const TEST_BRIDGE_TOKEN = '0123456789abcdef'.repeat(3);
 
 let passed = 0;

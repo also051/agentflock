@@ -12,7 +12,7 @@ import puppeteer from 'puppeteer-core';
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const PORT = 8908;
 const BASE = `http://127.0.0.1:${PORT}`;
-const dataDir = mkdtempSync(path.join(tmpdir(), 'agent-group-memory-ui-'));
+const dataDir = mkdtempSync(path.join(tmpdir(), 'agentflock-memory-ui-'));
 
 // 确保测试的是当前源码构建产物
 execSync('npm run build', { cwd: process.cwd(), stdio: 'ignore' });

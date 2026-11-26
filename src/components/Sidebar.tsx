@@ -179,7 +179,7 @@ export function Sidebar() {
             <Sparkles className="h-5 w-5 text-white" />
           </div>
           <div className="min-w-0 flex-1">
-            <h1 className="text-[17px] font-semibold tracking-wide">Agent 群</h1>
+            <h1 className="text-[17px] font-semibold tracking-wide">群栖</h1>
             <p className="mt-0.5 text-[11px] text-slate-400">远程指挥你的 CLI</p>
           </div>
           <button

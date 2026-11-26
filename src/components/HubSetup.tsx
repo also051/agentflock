@@ -49,7 +49,7 @@ export function HubSetup(): React.ReactElement {
           </div>
           <div>
             <h1 className="text-lg font-semibold text-slate-800">连接你的 Hub</h1>
-            <p className="mt-0.5 text-[11px] text-slate-400">Agent 群 · Android 客户端</p>
+            <p className="mt-0.5 text-[11px] text-slate-400">群栖 · Android 客户端</p>
           </div>
         </div>
 

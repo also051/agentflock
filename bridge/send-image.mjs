@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Agent 群 · 发送图片（CLI 兜底）
+ * 群栖 · 发送图片（CLI 兜底）
  * 任意能执行 shell 的 Agent 都可以用它在聊天里发图。
  *
  * 用法（Bridge 会注入 AGENT_HUB_URL / AGENT_RUN_TOKEN / AGENT_RUN_ID）：

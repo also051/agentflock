@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.agentgroup.app',
-  appName: 'Agent 群',
+  appName: '群栖',
   webDir: 'dist',
   server: {
     androidScheme: 'https',

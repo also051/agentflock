@@ -573,7 +573,7 @@ export function ChatView() {
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h2 className="truncate text-[15px] font-semibold text-slate-800">{room?.title ?? 'Agent 群'}</h2>
+            <h2 className="truncate text-[15px] font-semibold text-slate-800">{room?.title ?? '群栖'}</h2>
             {room?.kind === 'global' && (
               <span className="flex shrink-0 items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-1.5 py-0.5 text-[10px] font-medium text-teal-700">
                 <Building2 className="h-3 w-3" />

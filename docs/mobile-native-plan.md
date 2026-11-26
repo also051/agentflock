@@ -1,4 +1,4 @@
-# Agent 群：移动端适配与桌面 / 手机原生客户端方案
+# 群栖：移动端适配与桌面 / 手机原生客户端方案
 
 > **文档信息**
 >
@@ -57,7 +57,7 @@
 
 ### 2.1 产品定位
 
-「Agent 群」是一个跑在你自己电脑上的即时通讯中枢。你在群里像 @ 同事一样 @ 一个 Agent，消息经你电脑上的 **Bridge** 转成 CLI 子进程执行，stdout 流式回传进聊天窗口。
+「群栖」是一个跑在你自己电脑上的即时通讯中枢。你在群里像 @ 同事一样 @ 一个 Agent，消息经你电脑上的 **Bridge** 转成 CLI 子进程执行，stdout 流式回传进聊天窗口。
 
 - 没有云端账号，没有公网暴露，CLI 始终在你自己的机器、你自己的用户权限下运行。
 - 支持 Codex、Claude Code、kscc、DeepSeek Harness 等 CLI。
@@ -668,7 +668,7 @@ GET /api/version
 **实施记录（2026-11-18）**：
 
 - 轻量构建工具链：便携 OpenJDK 21（华为镜像）+ Android cmdline-tools 20.0 + platform 36 / build-tools 36.0.0，安装到 `C:\AndroidBuild`；Gradle 8.14.3。非 ASCII 路径用 `android.overridePathCheck=true`。
-- Capacitor 8.6.2 本地壳（`webDir=dist`，`androidScheme=https`）；新增 `HubSetup` 配对页与 `agent-group:hub-base` 本地存储，`apiBase()` 支持绝对 Hub 地址。
+- Capacitor 8.6.2 本地壳（`webDir=dist`，`androidScheme=https`）；新增 `HubSetup` 配对页与 `agentflock:hub-base` 本地存储，`apiBase()` 支持绝对 Hub 地址。
 - 新增 `ForegroundSyncPlugin` + `NotificationService`（Java/OkHttp SSE）：保持 `/api/events` 长连，收到 Agent 回复/审批/澄清/提案/P0-P1 时发本地通知；通知点击打开对应房间。权限：`POST_NOTIFICATIONS`、`FOREGROUND_SERVICE_DATA_SYNC`、`WAKE_LOCK`。
 - 已构建 debug APK（约 7.8MB），通过 Tailscale 静态下载：`/agent-group-debug.apk`。
 - **真机验收（2026-11-18）通过**：本地测试通知正常；服务端看到 `AgentGroupAndroid/1.0` 从手机 `100.64.0.10` 连入 `/api/events`；新消息的 Agent 回复能弹出本地通知。历史消息不补发（服务从连接后开始收事件）。

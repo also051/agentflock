@@ -1,5 +1,5 @@
 /**
- * Agent 群 · REST / SSE 客户端
+ * 群栖 · REST / SSE 客户端
  * 契约与 server/routes.ts 完全一致。
  */
 import type {
@@ -48,7 +48,7 @@ import type {
   TrustGrant,
 } from '@shared/types';
 
-const HUB_BASE_KEY = 'agent-group:hub-base';
+const HUB_BASE_KEY = 'agentflock:hub-base';
 
 /** 原生壳 / Capacitor 环境（WebView 本地页面） */
 export function isNativeApp(): boolean {

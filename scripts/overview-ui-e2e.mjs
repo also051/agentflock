@@ -12,7 +12,7 @@ import puppeteer from 'puppeteer-core';
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const PORT = 8906;
 const BASE = `http://127.0.0.1:${PORT}`;
-const dataDir = mkdtempSync(path.join(tmpdir(), 'agent-group-overview-'));
+const dataDir = mkdtempSync(path.join(tmpdir(), 'agentflock-overview-'));
 
 let passed = 0;
 let failed = 0;
@@ -99,7 +99,7 @@ try {
   const overviewText = await page.evaluate(() => document.body.innerText);
   check('总览弹窗打开', overviewText.includes('所有群聊的运行、审批与异常'));
   check('显示统计卡片', overviewText.includes('执行中') && overviewText.includes('待审批'));
-  check('显示房间列表', overviewText.includes('全部房间') && overviewText.includes('Agent 群'));
+  check('显示房间列表', overviewText.includes('全部房间') && overviewText.includes('群栖'));
 
   await page.screenshot({ path: 'preview-overview.png' });
   check('页面无运行时错误', errors.length === 0, errors.slice(0, 3).join(' | '));

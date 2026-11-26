@@ -1292,7 +1292,7 @@ export function SettingsModal() {
                 <section>
                   <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
                     <Plug className="h-4 w-4 text-indigo-500" />
-                    Agent 群
+                    群栖
                   </h3>
                   <p className="mt-2 text-[12px] leading-relaxed text-slate-500">
                     自托管的即时通讯中枢：手机或电脑浏览器与本机的 CLI Agent

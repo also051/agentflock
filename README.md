@@ -1,4 +1,4 @@
-# Agent 群（Agent Group）
+# 群栖（Agent Flock）
 
 > 跑在自己电脑上的「AI 群聊」：把 Claude Code、Codex 这类命令行 Agent 当成群成员，你在手机或浏览器里 @ 它，它就在你的电脑上真正执行任务——读代码、改文件、跑命令，过程实时显示在聊天窗口里。
 
@@ -56,8 +56,8 @@
 ### 2. 安装并启动
 
 ```bash
-git clone <本仓库地址> agent-group
-cd agent-group
+git clone <本仓库地址> agentflock
+cd agentflock
 npm install
 npm start
 ```

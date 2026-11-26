@@ -1,5 +1,5 @@
 /**
- * Agent 群 · 全局状态
+ * 群栖 · 全局状态
  * 房间 / 成员 / 运行 / 消息 / 面板开关，全部不可变更新。
  */
 import { create } from 'zustand';
@@ -301,7 +301,7 @@ function oldestCursor(messages: Message[]): string | null {
 
 function getClientId(): string {
   if (typeof window === 'undefined') return 'server';
-  const key = 'agent-group:client-id';
+  const key = 'agentflock:client-id';
   let id = window.localStorage.getItem(key);
   if (!id) {
     id = typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
@@ -594,9 +594,9 @@ export const useStore = create<AppState>()((set, get) => {
     sendOnEnter:
       typeof window === 'undefined'
         ? true
-        : window.localStorage.getItem('agent-group:send-on-enter') === null
+        : window.localStorage.getItem('agentflock:send-on-enter') === null
           ? !window.matchMedia('(pointer: coarse)').matches
-          : window.localStorage.getItem('agent-group:send-on-enter') === '1',
+          : window.localStorage.getItem('agentflock:send-on-enter') === '1',
     quote: null,
     pendingAttachments: [],
     messageCursor: null,
@@ -645,7 +645,7 @@ export const useStore = create<AppState>()((set, get) => {
       try {
         let rooms = await api.listRooms();
         if (!rooms.length) {
-          const created = await api.createRoom('Agent 群');
+          const created = await api.createRoom('群栖');
           rooms = [created];
         }
         const bridges = await api.listBridges();
@@ -865,7 +865,7 @@ export const useStore = create<AppState>()((set, get) => {
 
     setSendOnEnter: (value) => {
       if (typeof window !== 'undefined') {
-        window.localStorage.setItem('agent-group:send-on-enter', value ? '1' : '0');
+        window.localStorage.setItem('agentflock:send-on-enter', value ? '1' : '0');
       }
       set({ sendOnEnter: value });
     },

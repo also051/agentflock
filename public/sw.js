@@ -1,5 +1,5 @@
-/* Agent 群 Service Worker：应用壳缓存 + Web Push 通知 */
-const CACHE = 'agent-group-shell-v1';
+/* 群栖 Service Worker：应用壳缓存 + Web Push 通知 */
+const CACHE = 'agentflock-shell-v1';
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-180.png'];
 
 self.addEventListener('install', (event) => {
@@ -53,12 +53,12 @@ self.addEventListener('push', (event) => {
   } catch {
     data = {};
   }
-  const title = typeof data.title === 'string' && data.title ? data.title : 'Agent 群';
+  const title = typeof data.title === 'string' && data.title ? data.title : '群栖';
   const options = {
     body: typeof data.body === 'string' ? data.body.slice(0, 300) : '',
     icon: '/icon-192.png',
     badge: '/icon-192.png',
-    tag: typeof data.tag === 'string' ? data.tag : 'agent-group',
+    tag: typeof data.tag === 'string' ? data.tag : 'agentflock',
     data: { url: typeof data.url === 'string' ? data.url : '/' },
   };
   event.waitUntil(self.registration.showNotification(title, options));

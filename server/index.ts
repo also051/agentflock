@@ -52,14 +52,14 @@ function seed(): void {
   }
 
   if (!store.rooms.list().length) {
-    const room = store.rooms.create('Agent 群');
+    const room = store.rooms.create('群栖');
     store.messages.create({
       roomId: room.id,
       senderType: 'system',
       senderId: null,
       senderName: '系统',
       content: [
-        '👋 欢迎来到 Agent 群。',
+        '👋 欢迎来到群栖。',
         '',
         '1. 在右侧「成员」里添加你的 CLI Agent（Claude Code / Codex / kscc / DeepSeek Harness）。',
         '2. 打开「设置 → 连接」，复制 Bridge 启动命令，在跑 Agent 的电脑上执行。',
@@ -134,7 +134,7 @@ app.listen(PORT, HOST, () => {
   const lines = [
     '',
     '====================================',
-    '  Agent 群服务已启动',
+    '  群栖服务已启动',
     `  本机访问:      http://localhost:${PORT}`,
     ...(loopback
       ? [

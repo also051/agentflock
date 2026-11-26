@@ -14,7 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 const ROOT = process.cwd();
 const PORT = 8921;
 const BASE = `http://127.0.0.1:${PORT}/api`;
-const dataDir = mkdtempSync(path.join(tmpdir(), 'agent-group-events-'));
+const dataDir = mkdtempSync(path.join(tmpdir(), 'agentflock-events-'));
 
 let passed = 0;
 let failed = 0;

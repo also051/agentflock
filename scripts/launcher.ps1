@@ -146,7 +146,7 @@ function Invoke-Status {
 # ---------------- start ----------------
 function Invoke-Start {
   Write-Host ''
-  Info '========== Agent 群 启动器 =========='
+  Info '========== 群栖 启动器 =========='
   Info "项目目录：$Root"
   Info "端口：$Port   Bridge 名称：$BridgeName"
   Write-Host ''
@@ -164,7 +164,7 @@ function Invoke-Start {
     Ok 'Hub 已在运行，跳过启动'
   } else {
     Info '启动 Hub…'
-    $p = Start-Console 'Agent Group Hub' 'npm start'
+    $p = Start-Console 'Agent Flock Hub' 'npm start'
     $started += [pscustomobject]@{ name = 'Hub'; pid = $p.Id }
 
     Info '等待 Hub 就绪（最长 90 秒）…'
@@ -175,7 +175,7 @@ function Invoke-Start {
       Start-Sleep -Milliseconds 1200
     }
     if (-not $up) {
-      Err 'Hub 启动超时。请看「Agent Group Hub」窗口里的报错；常见原因：端口被占用、Node 版本过低、data 目录不可写。'
+      Err 'Hub 启动超时。请看「Agent Flock Hub」窗口里的报错；常见原因：端口被占用、Node 版本过低、data 目录不可写。'
       Pause-Exit 1
     }
     Ok 'Hub 已就绪'
@@ -213,7 +213,7 @@ function Invoke-Start {
   # 用环境变量传令牌，避免把 Token 显示在窗口标题和命令行里
   $env:AGENT_HUB = "http://127.0.0.1:$Port"
   $env:AGENT_BRIDGE_TOKEN = $token
-  $p = Start-Console 'Agent Group Bridge' ("npm run bridge -- --name `"$BridgeName`"")
+  $p = Start-Console 'Agent Flock Bridge' ("npm run bridge -- --name `"$BridgeName`"")
   $started += [pscustomobject]@{ name = 'Bridge'; pid = $p.Id }
 
   Info '等待 Bridge 连上 Hub（最长 30 秒）…'
@@ -225,12 +225,12 @@ function Invoke-Start {
     Start-Sleep -Milliseconds 1000
   }
   if ($online) { Ok 'Bridge 已连接' }
-  else { Warn 'Bridge 还没连上。看「Agent Group Bridge」窗口：常见原因是 Token 不匹配或 Hub 地址不可达。' }
+  else { Warn 'Bridge 还没连上。看「Agent Flock Bridge」窗口：常见原因是 Token 不匹配或 Hub 地址不可达。' }
 
   # ---- 嵌入服务（可选） ----
   if ($Embedding) {
     Info '启动嵌入服务…'
-    $p = Start-Console 'Agent Group Embedding' 'npm run embedding'
+    $p = Start-Console 'Agent Flock Embedding' 'npm run embedding'
     $started += [pscustomobject]@{ name = 'Embedding'; pid = $p.Id }
     Warn '嵌入服务需要本机已装好 llama.cpp 与嵌入模型，否则该窗口会报错退出（不影响聊天）。'
   }

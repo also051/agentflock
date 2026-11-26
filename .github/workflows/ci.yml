@@ -28,7 +28,7 @@ jobs:
       - name: Hub 启动冒烟
         env:
           PORT: '8899'
-          AGENT_GROUP_DATA_DIR: ${{ runner.temp }}/agent-group-data
+          AGENT_GROUP_DATA_DIR: ${{ runner.temp }}/agentflock-data
         run: |
           npx tsx server/index.ts &
           for i in $(seq 1 40); do

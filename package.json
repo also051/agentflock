@@ -1,5 +1,5 @@
 {
-  "name": "agent-group",
+  "name": "agentflock",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -21,12 +21,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/also051/agent-group.git"
+    "url": "https://github.com/also051/agentflock.git"
   },
   "bugs": {
-    "url": "https://github.com/also051/agent-group/issues"
+    "url": "https://github.com/also051/agentflock/issues"
   },
-  "homepage": "https://github.com/also051/agent-group#readme",
+  "homepage": "https://github.com/also051/agentflock#readme",
   "scripts": {
     "dev": "concurrently -k -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
     "dev:server": "tsx watch server/index.ts",

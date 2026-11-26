@@ -13,7 +13,7 @@ import { DatabaseSync } from 'node:sqlite';
 const ROOT = process.cwd();
 const PORT = 8923;
 const BASE = `http://127.0.0.1:${PORT}/api`;
-const dataDir = mkdtempSync(path.join(tmpdir(), 'agent-group-push-'));
+const dataDir = mkdtempSync(path.join(tmpdir(), 'agentflock-push-'));
 const TEST_BRIDGE_TOKEN = '0123456789abcdef'.repeat(3);
 
 execSync('npm run build', { cwd: ROOT, stdio: 'ignore' });

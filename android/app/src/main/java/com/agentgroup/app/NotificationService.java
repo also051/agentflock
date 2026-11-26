@@ -32,8 +32,8 @@ import okio.BufferedSource;
  */
 public class NotificationService extends Service {
     private static final String TAG = "AgentGroupSync";
-    private static final String CHANNEL_ONGOING = "agent-group-sync";
-    private static final String CHANNEL_MESSAGES = "agent-group-messages";
+    private static final String CHANNEL_ONGOING = "agentflock-sync";
+    private static final String CHANNEL_MESSAGES = "agentflock-messages";
     private static final int ONGOING_ID = 43001;
 
     private static volatile boolean running = false;
@@ -82,7 +82,7 @@ public class NotificationService extends Service {
         if (!running) {
             running = true;
             stopped = false;
-            worker = new Thread(this::connectLoop, "agent-group-sse");
+            worker = new Thread(this::connectLoop, "agentflock-sse");
             worker.start();
         }
         return START_STICKY;
@@ -104,7 +104,7 @@ public class NotificationService extends Service {
                 this, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         return new NotificationCompat.Builder(this, CHANNEL_ONGOING)
                 .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("Agent 群")
+                .setContentTitle("群栖")
                 .setContentText(text)
                 .setOngoing(true)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
@@ -282,7 +282,7 @@ public class NotificationService extends Service {
         if (manager == null) return;
         NotificationChannel ongoing = new NotificationChannel(
                 CHANNEL_ONGOING, "后台连接", NotificationManager.IMPORTANCE_LOW);
-        ongoing.setDescription("保持与 Agent 群 Hub 的连接");
+        ongoing.setDescription("保持与群栖 Hub 的连接");
         NotificationChannel messages = new NotificationChannel(
                 CHANNEL_MESSAGES, "Agent 消息与审批", NotificationManager.IMPORTANCE_HIGH);
         messages.setDescription("Agent 回复、审批、澄清与提案提醒");
@@ -297,7 +297,7 @@ public class NotificationService extends Service {
                 context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification notification = new NotificationCompat.Builder(context, CHANNEL_MESSAGES)
                 .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("Agent 群测试通知")
+                .setContentTitle("群栖测试通知")
                 .setContentText("如果你看到这条通知，Android 本地通知正常。")
                 .setAutoCancel(true)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)

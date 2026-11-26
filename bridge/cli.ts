@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Agent 群 · Bridge
+ * 群栖 · Bridge
  * 在运行 CLI Agent（Codex / Claude Code / kscc / DeepSeek Harness 等）的电脑上执行，
  * 与 Hub 建立长连接，接收远程指令、启动子进程、流式回传结果。
  *
@@ -79,7 +79,7 @@ const NAME = values.name || os.hostname();
 
 if (values.help || !TOKEN) {
   console.log(`
-Agent 群 · Bridge
+群栖 · Bridge
 
 用法:
   npm run bridge -- --hub http://192.168.1.5:8787 --token <BridgeToken> [--name 我的电脑]
@@ -650,7 +650,7 @@ async function heartbeat(): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  log(`Agent 群 Bridge · ${NAME} → ${HUB}`);
+  log(`群栖 Bridge · ${NAME} → ${HUB}`);
   cleanupOldUploads();
   const hb = setInterval(() => void heartbeat(), 20_000);
   let backoff = 1000;

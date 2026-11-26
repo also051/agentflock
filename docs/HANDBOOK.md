@@ -1,8 +1,8 @@
-# Agent 群
+# 群栖
 
-> 自托管的「Agent 群」：用手机或电脑浏览器，与本机的 **Claude Code / Codex / DeepSeek Harness** 远程协作。
+> 自托管的「群栖」：用手机或电脑浏览器，与本机的 **Claude Code / Codex / DeepSeek Harness** 远程协作。
 
-Agent 群是一个跑在你自己电脑上的即时通讯中枢。你在群里像 @ 同事一样 @ 一个 Agent，消息经你电脑上的 **Bridge** 转成 CLI 子进程执行，stdout 流式回传进聊天窗口。没有云端账号，没有公网暴露，CLI 始终在你自己的机器、你自己的用户权限下运行。
+群栖是一个跑在你自己电脑上的即时通讯中枢。你在群里像 @ 同事一样 @ 一个 Agent，消息经你电脑上的 **Bridge** 转成 CLI 子进程执行，stdout 流式回传进聊天窗口。没有云端账号，没有公网暴露，CLI 始终在你自己的机器、你自己的用户权限下运行。
 
 ---
 
@@ -118,7 +118,7 @@ npm start
 - 生产模式：打开 <http://localhost:8787>
 - 开发模式：前端在 <http://localhost:5173>（`/api` 由 Vite 代理到 `127.0.0.1:8787`）
 
-首次启动会自动创建 `data/app.db`，并写入一个「Agent 群」房间和一个「我的电脑」Bridge。
+首次启动会自动创建 `data/app.db`，并写入一个「群栖」房间和一个「我的电脑」Bridge。
 
 ### 2. 复制 Bridge 命令
 
@@ -253,7 +253,7 @@ Web Push 需要 HTTPS，按下面顺序开启：
 2. 允许「安装未知应用」，安装后打开
 3. 填写 Hub 的 Tailscale 地址（例如 `https://<机器名>.<tailnet>.ts.net`），点「连接」
 4. 设置 → 连接 → 后台通知 → 开启通知，允许系统通知权限
-5. 保持 Tailscale 连接；在系统设置里把「Agent 群」和 Tailscale 的省电策略设为「无限制」
+5. 保持 Tailscale 连接；在系统设置里把「群栖」和 Tailscale 的省电策略设为「无限制」
 
 说明：
 
@@ -978,7 +978,7 @@ MCP 侧对应工具为 `ask_user`（参数 `question`、`options?`），由 `age
 
 ## 安全边界
 
-Agent 群的定位是**可信网络内的个人工具**，请务必理解以下边界：
+群栖的定位是**可信网络内的个人工具**，请务必理解以下边界：
 
 - **任何人都能发消息**：默认没有登录、没有鉴权。能打开 Hub 页面的人就能向你的 Agent 发指令。
 - **访问边界**：仅本机、可信局域网或 Tailscale tailnet；本项目不引入账号体系，也不直接暴露公网（2026-11-17 确认）。
@@ -1303,14 +1303,14 @@ echo $env:CLAUDE_CONFIG_DIR
 
 ## 规划文档
 
-- [产品与技术总览](docs/PRODUCT-OVERVIEW.md) —— 一页看清 Agent 群的全部能力、架构、实现方法与已知限制，适合对外介绍。
+- [产品与技术总览](docs/PRODUCT-OVERVIEW.md) —— 一页看清群栖的全部能力、架构、实现方法与已知限制，适合对外介绍。
 - [总助（全局调度秘书）总方案](docs/global-secretary-plan.md) —— 跨房间视野、提案式执行、调度器、主动性引擎与共享记忆的完整设计。
 - [移动端适配与桌面 / 手机原生客户端方案](docs/mobile-native-plan.md) —— 手机 Web 适配、PWA、Electron 桌面单包、Capacitor Android 原生壳、设备配对与 SSE 回放协议。
 - [Tailscale 身份校验小设计](docs/tailscale-auth-design.md) —— loopback / Serve / 局域网直连的信任链、伪造头测试矩阵与实现清单。
 
 ## 免责声明
 
-- Agent 群是自托管工具，不提供云服务，可用性取决于你的电脑与网络。
+- 群栖是自托管工具，不提供云服务，可用性取决于你的电脑与网络。
 - CLI Agent 的输出由对应模型生成，可能出错，重要操作请人工复核。
 - Agent 命令以你的用户权限执行，请只配置你信任的命令。
 - 默认无鉴权设计仅适用于可信局域网 / Tailscale，请勿直接映射到公网。

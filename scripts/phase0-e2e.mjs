@@ -123,7 +123,7 @@ async function getJson(url, init) {
 // ============================================================
 async function testFreshDatabase() {
   console.log('\n[1] 新库启动与总部');
-  const dataDir = mkdtempSync(path.join(tmpdir(), 'agent-group-phase0-'));
+  const dataDir = mkdtempSync(path.join(tmpdir(), 'agentflock-phase0-'));
   const PORT = 8899;
   const BASE = `http://127.0.0.1:${PORT}/api`;
   let server = startServer(dataDir, PORT);
@@ -443,7 +443,7 @@ async function testFreshDatabase() {
 // ============================================================
 async function testLegacyMigration() {
   console.log('\n[7] 旧库升级');
-  const dataDir = mkdtempSync(path.join(tmpdir(), 'agent-group-legacy-'));
+  const dataDir = mkdtempSync(path.join(tmpdir(), 'agentflock-legacy-'));
   const dbPath = path.join(dataDir, 'app.db');
   const legacy = new DatabaseSync(dbPath);
   legacy.exec(`

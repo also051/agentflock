@@ -13,8 +13,8 @@ import { DatabaseSync } from 'node:sqlite';
 const ROOT = process.cwd();
 const PORT = 8907;
 const BASE = `http://127.0.0.1:${PORT}/api`;
-const dataDir = mkdtempSync(path.join(tmpdir(), 'agent-group-memory-'));
-const mcpDir = mkdtempSync(path.join(tmpdir(), 'agent-group-memory-mcp-'));
+const dataDir = mkdtempSync(path.join(tmpdir(), 'agentflock-memory-'));
+const mcpDir = mkdtempSync(path.join(tmpdir(), 'agentflock-memory-mcp-'));
 const SESSION_ID = '11111111-1111-4111-8111-111111111111';
 const TEST_BRIDGE_TOKEN = '0123456789abcdef'.repeat(3);
 

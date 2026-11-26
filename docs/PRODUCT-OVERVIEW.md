@@ -1,4 +1,4 @@
-# Agent 群 · 产品与技术说明
+# 群栖 · 产品与技术说明
 
 > 版本 v0.1 · 2026-11-19
 > 代码：`C:\ai聊天软件`（Node 26 + Express 4 + `node:sqlite` + React 19 + Vite）

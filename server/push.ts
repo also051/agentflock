@@ -169,9 +169,9 @@ export async function notifyPush(roomId: string, event: ServerEvent): Promise<vo
 /** 设置页「发送测试通知」：直接向所有订阅投递一条测试消息 */
 export async function sendTestPush(): Promise<PushSendResult> {
   return sendPayload({
-    title: 'Agent 群测试通知',
+    title: '群栖测试通知',
     body: '如果你看到这条通知，Web Push 工作正常。',
     url: '/',
-    tag: 'agent-group:test',
+    tag: 'agentflock:test',
   });
 }
