@@ -22,12 +22,14 @@ interface AgentEditorModalProps {
 interface CommandPreset {
   label: string;
   command: string;
+  /** 点击快捷按钮时同步切换到的 CLI 预设 */
+  preset: CliPreset;
 }
 
 const PRESETS: CommandPreset[] = [
-  { label: 'Claude Code', command: 'claude -p' },
-  { label: 'Codex', command: 'codex exec -' },
-  { label: 'DeepSeek Harness', command: 'dsh headless {{prompt}}' },
+  { label: 'Claude Code', command: 'claude -p', preset: 'claude' },
+  { label: 'Codex', command: 'codex exec -', preset: 'codex' },
+  { label: 'DeepSeek Harness', command: 'dsh headless {{prompt}}', preset: 'dsh' },
 ];
 
 /** 与 server/permissions.ts 的 PRESET_ARGS 保持一致（前端不能直接引用服务端模块） */
@@ -367,7 +369,10 @@ export function AgentEditorModal({ open, onClose, roomId, agent }: AgentEditorMo
                 <button
                   key={preset.label}
                   type="button"
-                  onClick={() => setCommand(preset.command)}
+                  onClick={() => {
+                    setCommand(preset.command);
+                    handlePresetChange(preset.preset);
+                  }}
                   title={preset.command}
                   className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] text-slate-500 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600"
                 >
