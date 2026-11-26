@@ -11,10 +11,11 @@ data/
 # 日志与临时文件
 *.log
 
-# 图片：默认忽略，但保留 PWA / 应用图标
+# 图片：默认忽略，但保留 PWA / 应用图标与文档截图
 *.png
 !public/*.png
 !public/*.svg
+!docs/images/*.png
 
 # Android 打包产物（android/.gitignore 已覆盖 android/ 下的 build/ 与 *.apk，
 # 这里兜住仓库根与 public/ 下的安装包）
