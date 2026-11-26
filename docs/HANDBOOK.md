@@ -688,7 +688,9 @@ Hub 启动时会自动创建一个固定置顶的「总部」房间（`kind: "gl
 - **检索**：MCP `recall` 或面板搜索；`scope` 只表示来源（global / room / agent），不限制共享。
 - **混合召回**：检索 = FTS5 关键词 + 本地向量语义，用 RRF（倒数排名融合）合并。搜「上线」能找到「部署」，搜「咖啡」能找到「美式」。
   - **本地嵌入**：调用 llama.cpp 的 `/v1/embeddings`（Qwen3-Embedding-4B Q8_0，2560 维），GPU 加速，单条约 10–30ms；
-  - **启动**：`npm run embedding`（默认读取 `D:\mx\models\Qwen3-Embedding-4B-Q8_0.gguf`，可用 `AGENT_EMBEDDING_MODEL_PATH` / `LLAMA_SERVER_BIN` 覆盖）；
+  - **启动**：`npm run embedding`（在 PATH 里找 `llama-server`、在 `models/` 里找唯一的 `.gguf`；也可用 `LLAMA_SERVER_BIN` / `AGENT_EMBEDDING_MODEL_PATH` 显式指定）；
+  - **模型**：不随仓库分发（4B Q8_0 约 4 GB），从 [Hugging Face](https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF) 或 [ModelScope](https://modelscope.cn/models/Qwen/Qwen3-Embedding-4B-GGUF) 下载后放进 `models/`；想更轻量可换 `Qwen3-Embedding-0.6B`（约 640 MB，效果略降）；
+  - **换模型要重建向量**：`DELETE FROM memory_embeddings;` 后重启 Hub，会在后台重新回填；
   - **写入**：新建 / 修改记忆后异步生成向量；启动时后台补齐缺失向量；删除记忆同步清理；
   - **降级**：嵌入服务不可用、超时（默认 3 秒）或 `AGENT_MEMORY_SEMANTIC=off` 时自动退回纯关键词，不影响任何现有功能；
   - **注意**：Qwen3-Embedding 是 instruction-aware，查询加 `Instruct: ...\nQuery: ` 前缀、文档不加，服务端已处理。

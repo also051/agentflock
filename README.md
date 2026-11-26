@@ -95,6 +95,20 @@ npm run bridge -- --hub http://127.0.0.1:8787 --token <BridgeToken> --name 我�
 
 在房间里直接发消息（默认发给该房间的秘书），或 `@某个成员` 指定对象。秘书遇到需求模糊时会主动提问，复杂需求会自动拆解并派子 Agent。
 
+## 可选：本地语义召回
+
+记忆检索默认走关键词（FTS5）。接上本地嵌入服务后变成「关键词 + 向量」混合召回——搜「上线」也能找到「部署」。
+
+**这一步不是必需的**：没装时 Hub 会自动降级为关键词检索，其他功能完全不受影响。
+
+1. 装 [llama.cpp](https://github.com/ggml-org/llama.cpp/releases)，让 `llama-server` 在 PATH 里；
+2. 下载一个嵌入模型放进仓库根的 `models/`（该目录已被 `.gitignore` 忽略）：
+   - [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF) —— 约 640 MB，建议先试
+   - [Qwen3-Embedding-4B](https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF) —— 约 4 GB，效果更好
+3. 启动：`npm run embedding`；Windows 也可以 `start.cmd -Embedding` 一把带起。
+
+**模型为什么不放进仓库**：4B 的 Q8_0 就有 4 GB，远超 GitHub 的单文件上限，塞进来会让 `git clone` 变成灾难。换模型后需要清空一次旧向量（`DELETE FROM memory_embeddings;`）再重启，Hub 会在后台重新回填。
+
 ## 远程访问（可选）
 
 Hub 默认只监听 `127.0.0.1`。要让手机访问，推荐 Tailscale：
