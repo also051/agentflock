@@ -3,7 +3,7 @@
  * 闲聊模式演示脚本：模拟总助主动开口。
  *
  * Bridge 以「文本流」模式（cliPreset=custom）启动它，stdout 就是最终消息内容。
- * 真实环境里这里应该是 kscc / Claude Code；测试用它来验证「闲聊走真实 run」的链路。
+ * 真实环境里这里应该是 Claude Code；测试用它来验证「闲聊走真实 run」的链路。
  *
  * 用法：node companion-demo-agent.mjs [内容]
  */

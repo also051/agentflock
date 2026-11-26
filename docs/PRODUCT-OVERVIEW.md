@@ -10,7 +10,7 @@
 
 **不是再造一个 LLM 应用，而是一个自托管的 Agent 通讯层。**
 
-浏览器、手机、桌面与电脑上的 CLI Agent（Codex、Claude Code、kscc、DeepSeek Harness）在同一个群聊里协作，Agent 真正在你的电脑上执行、读文件、跑命令。
+浏览器、手机、桌面与电脑上的 CLI Agent（Claude Code、Codex、DeepSeek Harness）在同一个群聊里协作，Agent 真正在你的电脑上执行、读文件、跑命令。
 
 ---
 
@@ -317,7 +317,7 @@ tick（60 秒）
 ### 8.1 依赖
 
 - Node 26+
-- 电脑上的 CLI（Claude Code / Codex / kscc / DeepSeek Harness）
+- 电脑上的 CLI（Claude Code / Codex / DeepSeek Harness）
 - 可选：Tailscale（远程访问）
 - 可选：llama.cpp + 嵌入模型（混合召回）
 

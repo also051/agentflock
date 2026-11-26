@@ -61,7 +61,7 @@ function seed(): void {
       content: [
         '👋 欢迎来到群栖。',
         '',
-        '1. 在右侧「成员」里添加你的 CLI Agent（Claude Code / Codex / kscc / DeepSeek Harness）。',
+        '1. 在右侧「成员」里添加你的 CLI Agent（Claude Code / Codex / DeepSeek Harness）。',
         '2. 打开「设置 → 连接」，复制 Bridge 启动命令，在跑 Agent 的电脑上执行。',
         '3. 在群里 @ 它下达指令，它会在电脑上执行，过程与结果实时回到这里。',
         '',
@@ -151,7 +151,7 @@ app.listen(PORT, HOST, () => {
         ]),
     '',
     '  第一次使用：打开「设置 → 连接」，创建/轮换 Bridge 后复制启动命令，',
-    '  在运行 Codex / Claude Code / kscc / dsh 的电脑上执行。',
+    '  在运行 Claude Code / Codex / dsh 的电脑上执行。',
     '====================================',
     '',
   ];

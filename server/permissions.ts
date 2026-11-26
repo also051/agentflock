@@ -21,10 +21,10 @@ export const PRESET_ARGS: Record<CliPreset, Record<PermissionLevel, string>> = {
     workspace: '--sandbox workspace-write',
     full: '--dangerously-bypass-approvals-and-sandbox',
   },
-  kscc: {
-    read: '--permission-mode plan',
-    workspace: '--permission-mode acceptEdits',
-    full: '--permission-mode bypassPermissions',
+  dsh: {
+    read: '',
+    workspace: '',
+    full: '',
   },
   custom: {
     read: '',
@@ -36,7 +36,7 @@ export const PRESET_ARGS: Record<CliPreset, Record<PermissionLevel, string>> = {
 export const PRESET_LABEL: Record<CliPreset, string> = {
   claude: 'Claude Code',
   codex: 'Codex',
-  kscc: 'kscc',
+  dsh: 'DeepSeek Harness',
   custom: '自定义',
 };
 
@@ -103,18 +103,18 @@ export function isReadOnlyTool(toolName: string): boolean {
 
 /** 支持 --permission-prompt-tool 的 CLI 预设 */
 export function supportsPermissionRelay(preset: CliPreset): boolean {
-  return preset === 'claude' || preset === 'kscc';
+  return preset === 'claude';
 }
 
 /** 支持 --resume <sessionId> 的 CLI 预设 */
 export function supportsResume(preset: CliPreset): boolean {
-  return preset === 'claude' || preset === 'kscc';
+  return preset === 'claude';
 }
 
 const SESSION_UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-/** kscc / Claude Code 只接受合法 UUID，其他格式会直接报错 */
+/** Claude Code 只接受合法 UUID，其他格式会直接报错 */
 export function isSessionUuid(value: string | null | undefined): value is string {
   return Boolean(value && SESSION_UUID_RE.test(value));
 }

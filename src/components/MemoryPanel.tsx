@@ -865,7 +865,7 @@ export function MemoryPanel() {
           ) : (
             <div className="space-y-2">
               <p className="rounded-xl border border-sky-100 bg-sky-50/60 px-3 py-2 text-[11px] leading-relaxed text-sky-700">
-                会话 id 来自 CLI 的 stream-json（kscc / Claude Code）。下一次运行会自动带上
+                会话 id 来自 CLI 的 stream-json（Claude Code）。下一次运行会自动带上
                 <code className="mx-1 rounded bg-white/70 px-1">--resume</code>
                 延续上下文；上下文过长时由记忆整理员滚动压缩，压缩后以「新会话 + 摘要」继续。
               </p>

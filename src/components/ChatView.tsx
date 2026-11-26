@@ -17,7 +17,7 @@ import { Composer } from './Composer';
 import { ProactiveCard } from './ProactiveCard';
 
 const STEPS = [
-  { title: '添加 Agent', desc: '在「成员」中创建 Claude Code、Codex、kscc 等 CLI 成员' },
+  { title: '添加 Agent', desc: '在「成员」中创建 Claude Code、Codex 等 CLI 成员' },
   { title: '启动 Bridge', desc: '在电脑上运行 npm run bridge，用 Token 接入这台 Hub' },
   { title: '@ 下指令', desc: '在输入框 @ 成员并发送，执行输出会实时回流到群里' },
 ];

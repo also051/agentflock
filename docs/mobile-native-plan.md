@@ -60,7 +60,7 @@
 「群栖」是一个跑在你自己电脑上的即时通讯中枢。你在群里像 @ 同事一样 @ 一个 Agent，消息经你电脑上的 **Bridge** 转成 CLI 子进程执行，stdout 流式回传进聊天窗口。
 
 - 没有云端账号，没有公网暴露，CLI 始终在你自己的机器、你自己的用户权限下运行。
-- 支持 Codex、Claude Code、kscc、DeepSeek Harness 等 CLI。
+- 支持 Claude Code、Codex、DeepSeek Harness 等 CLI。
 - 只跑在局域网 / Tailscale 内，不做账号体系与公网部署。
 
 ### 2.2 架构
@@ -81,7 +81,7 @@
                           ▼
                  ┌─────────────────┐
                  │ Bridge           │  拉起 CLI 子进程
-                 │ Codex/Claude/kscc│  流式回传 stdout
+                 │ Claude / Codex   │  流式回传 stdout
                  └─────────────────┘
 ```
 
@@ -250,7 +250,7 @@
                           │ 长连接
                           ▼
                  ┌─────────────────┐
-                 │ Bridge → CLI     │  Codex / Claude / kscc / dsh
+                 │ Bridge → CLI     │  Claude / Codex / dsh
                  └─────────────────┘
 ```
 

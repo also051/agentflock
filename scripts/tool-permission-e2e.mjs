@@ -39,7 +39,7 @@ console.log('settings ok');
 await page.keyboard.press('Escape');
 await sleep(400);
 
-// 编辑 kscc（第二个编辑按钮）
+// 编辑第一个 Agent（Claude Code 预设）
 await page.evaluate(() => {
   const buttons = [...document.querySelectorAll('button[title="编辑 Agent"]')];
   buttons[buttons.length - 1]?.click();

@@ -67,7 +67,7 @@ Phase 3 在现有「房间 + 房间秘书 + 总助 + 长期记忆 + 异步提案
 |---|---|
 | 判断运行载体 | 新增隐藏 Agent `proactive_judge`，`runs.kind='maintenance'`；不复用总助 |
 | 维护运行只读边界 | `proactive_judge` 拒绝 `/images`、`/clarify`、`/spawn`、`/delegate`、`/wait`、`/memory/*`；`memory_curator` 保留 `/memory/*`，但仍拒绝其它写端点 |
-| 权限模式 | `dispatchAgent` 改用 `run.permission.level`；proactive 固定 `read`（kscc/claude 的 plan 模式） |
+| 权限模式 | `dispatchAgent` 改用 `run.permission.level`；proactive 固定 `read`（claude 的 plan 模式） |
 | 判断回传 | 新增 MCP `submit_proactive_decision` → `POST /api/bridge/runs/:runId/proactive/decision`；同一 JSON 写 `runs.result` 兜底 |
 | 判断 JSON | `{decision, priority, reason, message, deferUntil, actions, attentionIds}`；服务端做 schema 校验与钳制 |
 | P0 穿透静默 | 完全由服务端来源判定（审批 ≥60 分钟 / 同房间 1 小时失败 ≥3 次）；默认关闭，每日最多 2 次 |
@@ -382,7 +382,7 @@ room_id, action, snooze_until, note, created_at
 10. 学习闭环只落 feedback；3 次忽略降频 6 小时、5 次抑制 7 天；偏好记忆只在用户点击后写入，可删除且不重建。
 11. UI 提供简报/关注/决策日志、P0-P3 分级、为什么提醒我、查看/批准/稍后/忽略/记住偏好、未读徽章、设置面板、modalStack。
 12. 决策日志与反馈可查询、可删除；删除时清理投递消息与 `runs.prompt/result`；审计可追溯。
-13. 全量回归通过；真实 Bridge + kscc 手工跑一次检查点，确认不阻塞用户消息。
+13. 全量回归通过；真实 Bridge + Claude Code 手工跑一次检查点，确认不阻塞用户消息。
 
 ---
 

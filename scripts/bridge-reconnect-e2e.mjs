@@ -139,7 +139,7 @@ try {
         name: '长任务',
         command: `node "${longTask.replace(/\\/g, '/')}"`,
         bridgeId: bridges[0].id,
-        cliPreset: 'kscc',
+        cliPreset: 'claude',
         permissionRelay: true,
         permissionLevel: 'workspace',
       }),

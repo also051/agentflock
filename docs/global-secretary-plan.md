@@ -6,7 +6,7 @@
 > 修订说明：v1.1 吸收两轮评审；v1.2 记录 Phase 0；v1.3 记录 Phase 1A；v1.4 记录 Phase 1B；v1.5 记录 Phase 2（调度器、异步提案、信任中心、跨房间执行、打断）；v1.6 记录 Phase 3（哨兵、检查点、主动判断、投递、学习、房间可读性）；v1.7 记录 Phase 3.5（滚动摘要、会话压缩、手动压缩）。
 > 验收：`test:phase0`（58）、`test:bridge`（13）、`test:memory`（45）、`test:memory-ui`（16）、`test:proposal`（30）、`test:proposal-ui`（10）、`test:ui`（11）、`test:proactive`（28）、`test:proactive-ui`（17）、`test:summary`（16）、`test:summary-ui`（11）全部通过（共 255 项），均使用临时数据目录，不触碰 `data/app.db`。
 >
-> **备注（后续修订）**：本文写于默认 CLI 为 `kscc -p` 的时期，文中出现的 `kscc -p` 指"当时自动创建 Agent 所用的默认命令"。现在默认命令由 `server/permissions.ts` 的 `DEFAULT_AGENT_COMMAND` / `DEFAULT_AGENT_PRESET` 决定（当前 `claude -p` / `claude`），其余设计不变。
+> **备注（后续修订）**：本文写于默认 CLI 为 `claude -p` 的时期，文中出现的 `claude -p` 指"当时自动创建 Agent 所用的默认命令"。现在默认命令由 `server/permissions.ts` 的 `DEFAULT_AGENT_COMMAND` / `DEFAULT_AGENT_PRESET` 决定（当前 `claude -p` / `claude`），其余设计不变。
 
 ---
 
@@ -26,7 +26,7 @@
 用户
   └── 总助 global_assistant（总部房间，全局只读 + 提案式写入）
         ├── 房间秘书 room_secretary（每房间一位，本房间拆解与派活）
-        │     └── 子 Agent sub_agent（由房间秘书创建，统一 kscc -p）
+        │     └── 子 Agent sub_agent（由房间秘书创建，统一 claude -p）
         └── 专家 expert（总助可直派，适用于单一明确任务）
 ```
 
@@ -37,9 +37,9 @@
 ### 1.1 已有能力（及前提）
 
 - 房间 / 消息 / SSE 实时同步
-- 每房间自动创建「秘书」：`kscc -p`、`isSecretary`、当前实现 `depth=0`
+- 每房间自动创建「秘书」：`claude -p`、`isSecretary`、当前实现 `depth=0`
 - 秘书通过 MCP 工具 `list_agents`、`spawn_agent`、`delegate`、`wait_for_team` 派活；单轮最多 6 个子任务，同一 Agent 串行
-- 工具级权限中继：仅 Claude Code / kscc 预设有效；开启中继时跳过运行前审批
+- 工具级权限中继：仅 Claude Code 预设有效；开启中继时跳过运行前审批
 - 高危指令运行前审批：仅非中继模式生效
 - 图片双向、澄清提问、Bridge 长连接、超时与输出上限
 - **尚无**：跨房间能力、长期记忆、会话连续性（`--resume`）、提案、调度队列、审计表、主动性引擎
@@ -58,7 +58,7 @@
 - 不做多用户账号与公网部署（保持局域网 / Tailscale）
 - 总助不代批权限、不自动执行破坏性操作
 - 不替换房间秘书
-- 不引入新模型供应商：全部使用 kscc
+- 不引入新模型供应商：全部使用当时的默认 CLI（见文首备注）
 
 ---
 
@@ -410,7 +410,7 @@ score = bm25(FTS) + 0.3*importance + 0.2*recency + scopeBoost
 
 - 从 stream-json 的 `system init` / `result` 捕获 `session_id`
 - `agent_sessions` 持久化；`BridgeCommand` 增加 `resumeSessionId`
-- 下一次运行追加 `--resume <id>`（Claude Code / kscc）
+- 下一次运行追加 `--resume <id>`（Claude Code）
 - 上下文过长生成滚动摘要；用户可「新会话」
 - 不支持 `--resume` 时退化为最近消息摘要
 
@@ -559,7 +559,7 @@ score = bm25(FTS) + 0.3*importance + 0.2*recency + scopeBoost
 - 守卫改为按 `agentRole` 判断：委派仅限房间秘书顶层运行；`ask_user` 允许房间秘书与总助；子 Agent 仍不可提问/委派
 - 启动恢复：`recoverRunState()` 把遗留 `running/waiting_user` 置为 failed、同步消息状态，再建部分唯一索引 `idx_one_running_per_agent`；脏数据下服务可正常启动
 - 新增 `audit_log` 表与 `store.audit`；全局只读调用、启动恢复、跨房间动作均已记录
-- 总部 +「总助」Agent（`kscc -p`、工具级中继、优先复用现有 Bridge 与工作目录）+ 默认收件人
+- 总部 +「总助」Agent（`claude -p`、工具级中继、优先复用现有 Bridge 与工作目录）+ 默认收件人
 - 总助 MCP 只读工具：`list_rooms`、`room_digest`、`search_messages`、`list_attention`；Bridge 注入 `AGENT_AGENT_ROLE`，总助看不到 `spawn_agent/delegate`
 - `GET /api/global/overview`、`GET /api/global/attention`；前端总部置顶、全局总览弹窗、总部徽章
 - 跨房间原语：`postAgentMessageToRoom()`、`createCrossRoomRun()`（仅总助，含审计），**尚未接提案**，Phase 2 才对外暴露
@@ -598,7 +598,7 @@ score = bm25(FTS) + 0.3*importance + 0.2*recency + scopeBoost
 - 注入：房间秘书与总助每次运行前检索 top 12 记忆，注入 `[长期记忆·用户偏好与事实]` 块；子 Agent / 专家不注入
 - MCP：`remember` / `recall`（仅 room_secretary / global_assistant），Hub 端点 `/api/bridge/runs/:runId/memory/*`，写审计
 - REST：`/api/memories` CRUD / 搜索 / tombstone / 恢复，`/api/agent-sessions` 列表与重置
-- 会话：Bridge 从 stream-json `system init` / `result` 捕获 `session_id` 并回传；Hub 持久化到 `agent_sessions` 与 `runs.session_id`；下一次运行对 kscc / claude 注入 `--resume <uuid>`；子 Agent 不恢复
+- 会话：Bridge 从 stream-json `system init` / `result` 捕获 `session_id` 并回传；Hub 持久化到 `agent_sessions` 与 `runs.session_id`；下一次运行对 `claude` 预设注入 `--resume <uuid>`；子 Agent 不恢复
 - 前端：侧栏「长期记忆」面板（搜索 / 类型 / 状态过滤、添加、编辑、遗忘、恢复、会话 Tab、重置会话）
 - 删除 / 修改记忆内容会清空所有 Agent 会话，避免 `--resume` 把已遗忘内容带回
 
@@ -765,7 +765,7 @@ score = bm25(FTS) + 0.3*importance + 0.2*recency + scopeBoost
 
 | 风险 | 缓解 |
 |---|---|
-| kscc `--resume` 兼容性 | 先行验证；不支持则滚动摘要 |
+| 默认 CLI 的 `--resume` 兼容性 | 先行验证；不支持则滚动摘要 |
 | 记忆抽取质量/成本 | 结构化 schema、置信度、用户确认、批量 |
 | 记忆投毒 | 房间内容视为不可信、指令剥离、高风险需确认 |
 | 删除不彻底 | tombstone + 会话/摘要重建 |

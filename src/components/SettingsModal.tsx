@@ -1296,7 +1296,7 @@ export function SettingsModal() {
                   </h3>
                   <p className="mt-2 text-[12px] leading-relaxed text-slate-500">
                     自托管的即时通讯中枢：手机或电脑浏览器与本机的 CLI Agent
-                    （Claude Code / Codex / kscc / DeepSeek Harness）在同一个房间聊天，消息通过电脑上的
+                    （Claude Code / Codex / DeepSeek Harness）在同一个房间聊天，消息通过电脑上的
                     Bridge 启动子进程执行，输出流式回传。
                   </p>
                 </section>

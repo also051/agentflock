@@ -96,7 +96,7 @@
 
 设计上的几个要点：
 
-- **清掉 `CLAUDE_CONFIG_DIR`**：子进程继承启动器环境，而 kscc 会把这个变量指向 `~\.kscc`，不清掉的话 Claude Code 读不到 `~\.claude\settings.json` 里的第三方配置；
+- **清掉 `CLAUDE_CONFIG_DIR`**：子进程继承启动器环境，不清掉的话 Claude Code 读不到 `~\.claude\settings.json` 里的第三方配置；
 - **Token 不落命令行**：通过 `AGENT_HUB` / `AGENT_BRIDGE_TOKEN` 环境变量传给 Bridge，窗口标题与命令行里都看不到 Token；
 - **Token 缺失时**可以选「轮换」，脚本会调 `POST /api/bridges/:id/rotate` 并把新 Token 写回 `data\bridge-token.txt`（旧 Token 立即失效）；
 - **进程可追踪**：拉起的 PID 记在 `data\launcher-pids.json`，`stop.cmd` 按记录停止，并兜底扫描本项目下残留的 `server/index.ts` / `bridge/cli.ts` 进程。
@@ -152,8 +152,7 @@ AGENT_HUB=http://192.168.1.5:8787 AGENT_BRIDGE_TOKEN=<token> npm run bridge -- -
 | --- | --- | --- |
 | Claude Code | `claude -p` | 非交互模式，指令走 stdin |
 | Codex | `codex exec -` | `-` 表示从 stdin 读取 |
-| kscc | `kscc -p` | 打印模式，指令走 stdin |
-| DeepSeek Harness | `dsh {{prompt}}` | 参数因安装版本而异，请按实际调整 |
+| DeepSeek Harness | `dsh headless {{prompt}}` | headless 模式一次性执行、打印结果后退出；参数因安装版本而异 |
 
 命令会在**该 Agent 绑定的 Bridge** 所在电脑上执行，执行目录默认为 Bridge 当前目录，也可在 Agent 上指定 `cwd`。
 
@@ -161,11 +160,11 @@ AGENT_HUB=http://192.168.1.5:8787 AGENT_BRIDGE_TOKEN=<token> npm run bridge -- -
 
 在「成员」中打开刚添加的 Agent，除了名字、角色和命令，还能设置：
 
-- **CLI 预设**：`claude` / `codex` / `kscc` / `custom`，决定「权限等级」自动带出的参数。自动创建的 Agent（秘书 / 子 Agent / 总助 / 记忆整理员 / 主动判断员）的默认命令与预设由 `server/permissions.ts` 的 `DEFAULT_AGENT_COMMAND` / `DEFAULT_AGENT_PRESET` 决定，当前是 `claude -p` / `claude`；
+- **CLI 预设**：`claude` / `codex` / `dsh` / `custom`，决定「权限等级」自动带出的参数。自动创建的 Agent（秘书 / 子 Agent / 总助 / 记忆整理员 / 主动判断员）的默认命令与预设由 `server/permissions.ts` 的 `DEFAULT_AGENT_COMMAND` / `DEFAULT_AGENT_PRESET` 决定，当前是 `claude -p` / `claude`；
 - **权限等级**：只读 / 可改工作区（默认）/ 完全信任；
 - **审批策略**：从不 / 高风险（默认）/ 每次；
 - **权限参数**：随预设和等级自动填充，可手动改写；`custom` 预设为空，需要自己填；
-- **工具级权限中继**：开启后 CLI 每次需要授权的工具调用（Write / Bash 等）都会在聊天里弹出「工具授权」卡片；仅 Claude Code / kscc 预设有效，新建时对这两个预设默认开启；
+- **工具级权限中继**：开启后 CLI 每次需要授权的工具调用（Write / Bash 等）都会在聊天里弹出「工具授权」卡片；仅 Claude Code 预设有效，新建时对这两个预设默认开启；
 - **单次超时**（1~120 分钟，默认 30）与**输出上限**（1~10240 KB，默认 512）。
 
 不确定时保留默认值（可改工作区 + 高风险审批）。细节见下方[权限控制](#权限控制)。
@@ -318,7 +317,6 @@ python agent.py --task {{prompt}}
 | --- | --- | --- | --- |
 | Claude Code（`claude`） | `--permission-mode plan` | `--permission-mode acceptEdits` | `--dangerously-skip-permissions` |
 | Codex（`codex`） | `--sandbox read-only` | `--sandbox workspace-write` | `--dangerously-bypass-approvals-and-sandbox` |
-| kscc（`kscc`） | `--permission-mode plan` | `--permission-mode acceptEdits` | `--permission-mode bypassPermissions` |
 | 自定义（`custom`） | 空 | 空 | 空 |
 
 参数拼接规则（`buildEffectiveCommand`）：
@@ -393,11 +391,10 @@ claude -p --input-format stream-json --output-format stream-json --verbose \
 | 预设 | 中继 | 说明 |
 | --- | --- | --- |
 | Claude Code（`claude`） | ✅ 已验证 | 支持 `--permission-prompt-tool` |
-| kscc（`kscc`） | ✅ 已验证 | 同上 |
 | Codex（`codex`） | ❌ | 使用不同的审批 / 沙箱协议，暂不支持中继；请用 `--sandbox read-only` 等权限参数，或靠指令级「每次审批」预审批 |
-| 自定义（`custom`） | ⚠️ 不注入 | 编辑器里可以手动勾选，但 Hub 的 `supportsPermissionRelay` 只认 `claude` 与 `kscc`，不会真正注入中继参数；若自己包装命令，需自行保证 stream-json 与 MCP 参数兼容 |
+| 自定义（`custom`） | ⚠️ 不注入 | 编辑器里可以手动勾选，但 Hub 的 `supportsPermissionRelay` 只认 `claude`，不会真正注入中继参数；若自己包装命令，需自行保证 stream-json 与 MCP 参数兼容 |
 
-服务端新建 Agent 时，`claude` / `kscc` 预设默认开启中继，其它预设默认关闭。
+服务端新建 Agent 时，`claude` 预设默认开启中继，其它预设默认关闭。
 
 中继模式下的 `--permission-mode` 由 `server/permissions.ts` 的 `relayPermissionMode()` 决定：`read` → `plan`、`workspace` → `manual`、`full` → `bypassPermissions`。注意 Claude Code 2.1.x 的合法值里**没有** `default`，写错会退化到自动放行；而工具最终是「自动放行」还是「弹卡片等人批」，由 Hub 侧 `requestToolPermission()` 的策略决定（`approvalMode` 与风险关键词），与 CLI 无关。
 
@@ -457,7 +454,7 @@ claude -p --input-format stream-json --output-format stream-json --verbose \
 - **Hub 无法沙箱化任意 shell**。拒绝只作用于单次调用，不能阻止 CLI 换一种方式重试，也不能限制进程的文件、网络或子进程权限。
 - **完全信任模式无提示**。`full` 会以 `bypassPermissions` 启动并自动放行所有工具调用，只应在一次性目录、容器或虚拟机中使用。
 - **只读等级也不能阻止纯读取型命令**。`Read` 等只读工具仍可读取你有权限访问的任意文件；只读等级只按工具名拦截写操作类工具。
-- **依赖 CLI 版本**。`--permission-prompt-tool`、`--mcp-config` 与 stream-json 的输出格式都可能随版本变化；升级 CLI 后请先用 `claude --help` / `kscc --help` 核对参数。
+- **依赖 CLI 版本**。`--permission-prompt-tool`、`--mcp-config` 与 stream-json 的输出格式都可能随版本变化；升级 CLI 后请先用 `claude --help` 核对参数。
 - **高风险操作请放进容器**。需要执行不可信命令时，用 Docker / 虚拟机隔离，并同时开启只读等级与中继，不要把中继当成唯一防线。
 
 ### 运行限制
@@ -576,7 +573,7 @@ interface RunPermission {
 1. 发送带图片的消息后，Hub 创建 Run 并把 `attachments` 一起下发给该 Agent 绑定的 Bridge。
 2. Bridge 从 Hub 下载每个附件到**跑 CLI 的那台电脑**的临时目录 `%TEMP%/agent-group-uploads/`（macOS / Linux 为 `os.tmpdir()/agent-group-uploads/`），单个文件 30 秒超时。落盘文件名为 `<附件 id 前 8 位>-<原文件名>`。
 3. Bridge 在用户指令末尾追加一段说明，逐张列出图片的**本地绝对路径**，并要求「请使用 Read 工具读取上述本地图片文件后再作答」。
-4. Agent 用 `Read` 工具读取这些本地文件。**Claude Code / kscc 预设支持读取图片**；能否真正理解图片取决于所用 CLI 与模型，纯文本模型只会看到文件路径。
+4. Agent 用 `Read` 工具读取这些本地文件。**Claude Code 预设支持读取图片**；能否真正理解图片取决于所用 CLI 与模型，纯文本模型只会看到文件路径。
 5. 若某张图片下载失败，说明里会带上可访问的 URL（`<Hub 地址>/api/uploads/<id>`），由 Agent 自行决定是否改用其它方式获取。
 
 ### 安全与限制
@@ -606,7 +603,7 @@ Agent 按当前运行模式选择其中一种方式：
 
 | 运行模式 | 发送方式 |
 | --- | --- |
-| relay（工具级权限中继，Claude Code / kscc 预设） | 调用 MCP 工具 `send_image`，参数 `path` 为本机图片绝对路径、`caption` 可选 |
+| relay（工具级权限中继，Claude Code 预设） | 调用 MCP 工具 `send_image`，参数 `path` 为本机图片绝对路径、`caption` 可选 |
 | 非 relay（Codex / 自定义命令等文本流模式） | 执行 CLI 兜底命令 |
 
 CLI 兜底命令：
@@ -643,7 +640,7 @@ Bridge 启动子进程时会注入 `AGENT_HUB_URL`、`AGENT_RUN_TOKEN`、`AGENT_
 | 类型 | 名称 | 说明 |
 | --- | --- | --- |
 | HTTP | `POST /api/bridge/runs/:runId/images` | Header `x-run-token`，body `{ fileName, mimeType, dataBase64, caption? }`，返回 `{ ok, message, attachment }` |
-| MCP 工具 | `send_image` | 参数 `path`（本机图片绝对路径）、`caption?`；由 Bridge 通过 `--mcp-config` 注入，Claude Code / kscc 直接可用 |
+| MCP 工具 | `send_image` | 参数 `path`（本机图片绝对路径）、`caption?`；由 Bridge 通过 `--mcp-config` 注入，Claude Code 直接可用 |
 | CLI | `node bridge/send-image.mjs --file <绝对路径> [--caption "说明"]` | 依赖 Bridge 注入的 `AGENT_HUB_URL` / `AGENT_RUN_TOKEN` / `AGENT_RUN_ID` |
 
 ---
@@ -869,15 +866,15 @@ Phase 3 的主动性引擎分三层：**规则哨兵（不花 token）→ 主动
 
 ### 会话连续性
 
-kscc / Claude Code 的 relay 模式会从 stream-json 的 `system init` / `result` 事件捕获 `session_id`，保存到 `agent_sessions(agent_id, room_id)`。下一次运行由 Hub 注入 `--resume <uuid>`，CLI 延续上一轮上下文；子 Agent 每次都是自包含任务，不恢复会话。
+Claude Code 的 relay 模式会从 stream-json 的 `system init` / `result` 事件捕获 `session_id`，保存到 `agent_sessions(agent_id, room_id)`。下一次运行由 Hub 注入 `--resume <uuid>`，CLI 延续上一轮上下文；子 Agent 每次都是自包含任务，不恢复会话。
 
-- `--resume` 只对 `kscc` / `claude` 预设生效；Codex / 自定义命令仍是无状态。
+- `--resume` 只对 `claude` 预设生效；Codex / 自定义命令仍是无状态。
 - 恢复时 `--permission-mode` 仍每次显式传入（CLI 不会继承权限模式）。
 - 在「长期记忆 → 会话」里可以重置某个 Agent 在某个房间的会话，下一次从新会话开始；删除/修改记忆内容也会自动清空所有会话。
 - 会话 id 只接受合法 UUID，非法值不会注入，避免 CLI 启动失败。
 - 跨轮滚动摘要（上下文过长时自动总结）尚未实现；长任务建议把中间结果落到文件。
 
-澄清提问（`ask_user`）是**同一次运行内**的阻塞式工具：从提问到回答，CLI 进程一直活着，这一轮的上下文完整。跨轮上下文现在由 `--resume` 延续（仅 kscc / Claude Code）；但 `ask_user` 本身仍只阻塞当前 Run，过期后需要在下一轮重新描述背景。
+澄清提问（`ask_user`）是**同一次运行内**的阻塞式工具：从提问到回答，CLI 进程一直活着，这一轮的上下文完整。跨轮上下文现在由 `--resume` 延续（仅 Claude Code）；但 `ask_user` 本身仍只阻塞当前 Run，过期后需要在下一轮重新描述背景。
 
 ### 接口
 
@@ -964,7 +961,7 @@ MCP 侧对应工具为 `ask_user`（参数 `question`、`options?`），由 `age
 
 ### 与会话连续性的关系
 
-澄清是**阻塞式工具**，只在同一次 Run 内生效：从提问到回答，CLI 进程一直活着，上下文完整。跨轮上下文现在由 `--resume` 延续（仅 kscc / Claude Code），但 `ask_user` 仍只阻塞当前 Run：
+澄清是**阻塞式工具**，只在同一次 Run 内生效：从提问到回答，CLI 进程一直活着，上下文完整。跨轮上下文现在由 `--resume` 延续（仅 Claude Code），但 `ask_user` 仍只阻塞当前 Run：
 
 - 需要多轮确认的任务，尽量在**同一轮**里问完；
 - 问题过期后，需要在下一轮重新描述背景（如果会话可恢复，CLI 能看到上一轮提问）；
@@ -1194,7 +1191,7 @@ Bridge 在 Windows 上会自动执行 `chcp 65001` 并统一按 UTF-8 解码；�
 echo $env:CLAUDE_CONFIG_DIR
 ```
 
-这个变量一旦存在，Claude Code 会去它指向的目录读用户配置（例如 kscc 会把它设成 `~\.kscc`），`~\.claude\settings.json` 里的 `ANTHROPIC_BASE_URL` / `ANTHROPIC_AUTH_TOKEN` 就完全不会被读取，表现就是「配置明明写了却报未登录」。处理：
+这个变量一旦存在，Claude Code 会去它指向的目录读用户配置，`~\.claude\settings.json` 里的 `ANTHROPIC_BASE_URL` / `ANTHROPIC_AUTH_TOKEN` 就完全不会被读取，表现就是「配置明明写了却报未登录」。处理：
 
 1. 删掉用户级变量：`[Environment]::SetEnvironmentVariable('CLAUDE_CONFIG_DIR', $null, 'User')`，然后**重开终端**（已开着的进程仍带着旧值）；
 2. 确认 `claude -p "只回复两个字：可用"` 能跑通，再启动 Bridge——Bridge 继承启动它的终端的环境变量。
@@ -1203,7 +1200,7 @@ echo $env:CLAUDE_CONFIG_DIR
 
 **工具授权卡片没出现？**
 
-- 确认 Agent 的 CLI 预设是 Claude Code 或 kscc，且「工具级权限中继」已开启；Codex 与自定义预设不会真正注入中继参数。
+- 确认 Agent 的 CLI 预设是 Claude Code，且「工具级权限中继」已开启；Codex 与自定义预设不会真正注入中继参数。
 - 只有 CLI 主动请求授权的工具调用才会中继，CLI 自动放行的不会。
 - 权限等级为「完全信任」时不弹卡片；「只读」下非只读工具会被直接拒绝，也不弹卡片。
 - 可在系统消息或 `permission_requests` 表中确认请求是否已创建；Bridge 终端会打印「模式：工具级权限中继（stream-json）」与实际命令。
@@ -1212,7 +1209,7 @@ echo $env:CLAUDE_CONFIG_DIR
 
 1. 确认跑 CLI 的电脑上的 **Bridge 已升级并重启**：只有新版 Bridge 才会下载附件并把本地路径写进指令，旧版只会收到文字。
 2. 确认 `%TEMP%/agent-group-uploads/`（macOS / Linux 为 `os.tmpdir()/agent-group-uploads/`）存在且可写；Bridge 终端会打印「📎 已下载图片 … → …」，可以据此核对落盘路径。
-3. 确认该 CLI 支持读图：Claude Code / kscc 预设支持用 `Read` 工具读取图片；Codex 或自定义命令是否能理解图片取决于具体 CLI 与模型。
+3. 确认该 CLI 支持读图：Claude Code 预设支持用 `Read` 工具读取图片；Codex 或自定义命令是否能理解图片取决于具体 CLI 与模型。
 4. 图片过大（超过 10 MB）会直接上传失败，先压缩再发；下载失败时指令里会附带可访问的 URL，可让 Agent 换一种方式获取。
 
 **让 Agent 发图，但聊天里一直没出现图片？**
@@ -1262,7 +1259,7 @@ echo $env:CLAUDE_CONFIG_DIR
 **回答了但秘书没反应？**
 
 1. 看 Bridge 终端是否有新的输出；回答会通过 MCP 返回给正在等待的 CLI 进程。
-2. 确认 Claude / kscc 进程仍在运行、Bridge 显示「已连接」；进程已退出或 Bridge 掉线时，Run 会被标记失败，未决问题也会随 Run 一起过期。
+2. 确认 Claude 进程仍在运行、Bridge 显示「已连接」；进程已退出或 Bridge 掉线时，Run 会被标记失败，未决问题也会随 Run 一起过期。
 3. 问题超过 9 分钟会自动过期，此时需要重新发消息；对已处理的问题再次回答会返回「该问题已处理」。
 
 **任务为什么被终止了？**

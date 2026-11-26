@@ -322,7 +322,7 @@ setTimeout(() => {
       name: '记忆秘书',
       command: `node "${fakeScript.replace(/\\/g, '/')}"`,
       bridgeId: bridges[0].id,
-      cliPreset: 'kscc',
+      cliPreset: 'claude',
       permissionRelay: true,
     })
   ).data;

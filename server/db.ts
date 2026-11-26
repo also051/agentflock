@@ -664,6 +664,21 @@ if (!relayMigrated) {
   db.prepare("INSERT INTO meta (key, value) VALUES ('relay_migration_v2', '1')").run();
 }
 
+// 一次性迁移：kscc 预设已移除，历史 Agent 统一迁移到 claude 预设
+const presetMigrated = db.prepare("SELECT value FROM meta WHERE key = 'cli_preset_migration_v1'").get() as
+  | Row
+  | undefined;
+if (!presetMigrated) {
+  db.prepare(
+    `UPDATE agents
+        SET cli_preset = 'claude',
+            command = CASE WHEN lower(command) LIKE '%kscc%' THEN 'claude -p' ELSE command END,
+            permission_args = ''
+      WHERE cli_preset = 'kscc' OR lower(command) LIKE '%kscc%'`,
+  ).run();
+  db.prepare("INSERT INTO meta (key, value) VALUES ('cli_preset_migration_v1', '1')").run();
+}
+
 export function uid(): string {
   return crypto.randomUUID();
 }

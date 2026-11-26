@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 群栖 · MCP 工具
- * 由 CLI（Claude Code / kscc）通过 --permission-prompt-tool 调用。
+ * 由 CLI（Claude Code）通过 --permission-prompt-tool 调用。
  * - request_permission：把工具调用转成 Hub 授权请求，等待用户允许/拒绝
  * - send_image：把 Bridge 本机的图片发到聊天
  *

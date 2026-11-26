@@ -21,6 +21,19 @@
 
 Node.js 24+ · Express 4 · 内置 `node:sqlite`（WAL）· React 19 · Vite 6 · Tailwind v4 · Zustand 5 · Capacitor 8
 
+### CLI 预设
+
+| 预设 | 命令 | 工具级中继 | 会话续接 |
+|---|---|---|---|
+| `claude`（默认） | `claude -p` | ✅ | ✅ |
+| `codex` | `codex exec -` | ❌ | ❌ |
+| `dsh` | `dsh headless {{prompt}}` | ❌ | ❌ |
+| `custom` | 自定义 | ❌ | ❌ |
+
+- 新建 Agent 时默认选 **Claude Code**，并自动开启「工具级权限中继」；
+- 预设只决定「权限等级自动带出的参数」与是否注入中继/续接，命令本身仍可手改；
+- 旧版本使用过 `kscc` 预设的数据库，启动时会自动把相关 Agent 迁移到 `claude`（一次性迁移，记 `meta.cli_preset_migration_v1`）。
+
 ### 已知限制
 
 - 仅支持单人自用，无账号体系与多租户隔离

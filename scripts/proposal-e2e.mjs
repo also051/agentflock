@@ -145,7 +145,7 @@ try {
   const assistant = globalDetail.agents.find((agent) => agent.agentRole === 'global_assistant');
   check('总助存在', Boolean(assistant?.id));
 
-  // 让总助离线，避免测试启动真实 kscc；手动把运行置为 running
+  // 让总助离线，避免测试启动真实 CLI；手动把运行置为 running
   const setupDb = openDb();
   setupDb.prepare('UPDATE agents SET bridge_id = NULL WHERE id = ?').run(assistant.id);
   setupDb.close();

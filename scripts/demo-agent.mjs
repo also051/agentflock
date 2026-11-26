@@ -14,7 +14,7 @@ process.stdin.on('end', async () => {
   const text = [
     `收到远程指令：**${prompt}**`,
     '',
-    '> 这是演示 Agent。把「成员」里的执行命令换成你电脑上的 `claude -p` / `codex exec -` / `kscc -p` / `dsh`，即可驱动真实 CLI。',
+    '> 这是演示 Agent。把「成员」里的执行命令换成你电脑上的 `claude -p` / `codex exec -` / `claude -p` / `dsh`，即可驱动真实 CLI。',
     '',
     '### 执行过程',
     '- [x] 解析需求',

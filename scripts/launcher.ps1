@@ -75,7 +75,7 @@ function Get-TokenFromFile {
 }
 
 # ---------------- 环境准备 ----------------
-# kscc 会把 CLAUDE_CONFIG_DIR 指到 ~\.kscc，导致 Claude Code 读不到 ~\.claude 里的第三方配置
+# CLAUDE_CONFIG_DIR 一旦存在，Claude Code 会去那里找配置，读不到 ~\.claude 里的第三方配置
 if ($env:CLAUDE_CONFIG_DIR) {
   Warn "已清除本启动器进程里的 CLAUDE_CONFIG_DIR=$env:CLAUDE_CONFIG_DIR（否则 Claude Code 会去该目录找配置）"
   Remove-Item Env:CLAUDE_CONFIG_DIR -ErrorAction SilentlyContinue

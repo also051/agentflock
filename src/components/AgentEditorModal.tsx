@@ -27,8 +27,7 @@ interface CommandPreset {
 const PRESETS: CommandPreset[] = [
   { label: 'Claude Code', command: 'claude -p' },
   { label: 'Codex', command: 'codex exec -' },
-  { label: 'kscc', command: 'kscc -p' },
-  { label: 'DeepSeek Harness', command: 'dsh {{prompt}}' },
+  { label: 'DeepSeek Harness', command: 'dsh headless {{prompt}}' },
 ];
 
 /** 与 server/permissions.ts 的 PRESET_ARGS 保持一致（前端不能直接引用服务端模块） */
@@ -43,10 +42,10 @@ const PRESET_ARGS: Record<CliPreset, Record<PermissionLevel, string>> = {
     workspace: '--sandbox workspace-write',
     full: '--dangerously-bypass-approvals-and-sandbox',
   },
-  kscc: {
-    read: '--permission-mode plan',
-    workspace: '--permission-mode acceptEdits',
-    full: '--permission-mode bypassPermissions',
+  dsh: {
+    read: '',
+    workspace: '',
+    full: '',
   },
   custom: {
     read: '',
@@ -58,7 +57,7 @@ const PRESET_ARGS: Record<CliPreset, Record<PermissionLevel, string>> = {
 const CLI_PRESET_OPTIONS: Array<{ value: CliPreset; label: string }> = [
   { value: 'claude', label: 'Claude Code' },
   { value: 'codex', label: 'Codex' },
-  { value: 'kscc', label: 'kscc' },
+  { value: 'dsh', label: 'DeepSeek Harness' },
   { value: 'custom', label: '自定义' },
 ];
 
@@ -85,7 +84,7 @@ const APPROVAL_OPTIONS: Array<{ value: ApprovalMode; label: string }> = [
 /** 中继模式下 --permission-mode 的取值（只读 / 可改工作区 / 完全信任） */
 const RELAY_PERMISSION_MODE: Record<PermissionLevel, string> = {
   read: 'plan',
-  workspace: 'default',
+  workspace: 'manual',
   full: 'bypassPermissions',
 };
 
@@ -93,9 +92,9 @@ const RELAY_PERMISSION_MODE: Record<PermissionLevel, string> = {
 const RELAY_ARGS =
   '--input-format stream-json --output-format stream-json --verbose --mcp-config <临时文件> --permission-prompt-tool mcp__agent_group__request_permission';
 
-/** 仅 Claude Code / kscc 支持 --permission-prompt-tool 中继 */
+/** 仅 Claude Code 支持 --permission-prompt-tool 中继 */
 function presetSupportsRelay(preset: CliPreset): boolean {
-  return preset === 'claude' || preset === 'kscc';
+  return preset === 'claude';
 }
 
 const DEFAULT_EMOJI = '🤖';
@@ -167,16 +166,16 @@ export function AgentEditorModal({ open, onClose, roomId, agent }: AgentEditorMo
     setName(agent?.name ?? '');
     setEmoji(agent?.emoji ?? DEFAULT_EMOJI);
     setRole(agent?.role ?? '');
-    setCommand(agent?.command ?? '');
+    setCommand(agent?.command ?? PRESETS[0].command);
     setCwd(agent?.cwd ?? '');
     setBridgeId(agent?.bridgeId ?? bridges[0]?.id ?? '');
-    // 老数据缺省：custom / workspace / risky / 空参数 / 30 / 512
-    setCliPreset(agent?.cliPreset ?? 'custom');
+    // 新建 Agent 默认 Claude Code（本项目的默认命令）；编辑时沿用已有值
+    setCliPreset(agent?.cliPreset ?? 'claude');
     setPermissionLevel(agent?.permissionLevel ?? 'workspace');
     setApprovalMode(agent?.approvalMode ?? 'risky');
-    setPermissionArgs(agent?.permissionArgs ?? '');
-    // 老数据没有 permissionRelay，按关闭处理
-    setPermissionRelay(agent?.permissionRelay ?? false);
+    setPermissionArgs(agent?.permissionArgs ?? PRESET_ARGS.claude.workspace);
+    // 新建默认开启中继（Claude Code 支持）；编辑时沿用已有值
+    setPermissionRelay(agent?.permissionRelay ?? true);
     setRelayTouched(false);
     setMaxRuntimeMinutes(String(agent?.maxRuntimeMinutes ?? DEFAULT_RUNTIME_MINUTES));
     setMaxOutputKb(String(agent?.maxOutputKb ?? DEFAULT_OUTPUT_KB));
@@ -516,7 +515,7 @@ export function AgentEditorModal({ open, onClose, roomId, agent }: AgentEditorMo
                   <span className="mt-1 block text-[10px] leading-snug text-slate-400">
                     开启后，CLI 的每次危险工具调用（Write / Bash
                     等）都会先推送到聊天，由你允许或拒绝；需要 CLI 支持
-                    --permission-prompt-tool（Claude Code / kscc）。
+                    --permission-prompt-tool（目前仅 Claude Code）。
                   </span>
                 </span>
               </label>
@@ -525,10 +524,10 @@ export function AgentEditorModal({ open, onClose, roomId, agent }: AgentEditorMo
                 <div className="mt-1.5 space-y-1 rounded-xl border border-indigo-100 bg-white px-2.5 py-2">
                   <p className="break-all font-mono text-[10px] leading-relaxed text-slate-500">
                     {RELAY_ARGS} --permission-mode{' '}
-                    {'<plan|default|bypassPermissions>'}
+                    {'<plan|manual|bypassPermissions>'}
                   </p>
                   <p className="text-[10px] leading-relaxed text-indigo-500/80">
-                    权限等级映射：只读→plan、可改工作区→default、完全信任→bypassPermissions（当前{' '}
+                    权限等级映射：只读→plan、可改工作区→manual、完全信任→bypassPermissions（当前{' '}
                     {RELAY_PERMISSION_MODE[permissionLevel]}）
                   </p>
                 </div>

@@ -40,17 +40,17 @@ const APPROVAL_BADGE: Record<ApprovalMode, PermissionBadgeMeta> = {
 
 /** 工具中继徽章：只有支持 --permission-prompt-tool 的预设才真正中继 */
 function relayBadge(agent: Agent): PermissionBadgeMeta {
-  const supported = agent.cliPreset === 'claude' || agent.cliPreset === 'kscc';
+  const supported = agent.cliPreset === 'claude';
   return supported
     ? { label: '工具中继', className: 'border-indigo-100 bg-indigo-50 text-indigo-600' }
     : { label: '仅运行前审批', className: 'border-slate-200 bg-slate-100 text-slate-500' };
 }
 
 function relayTitle(agent: Agent): string {
-  const supported = agent.cliPreset === 'claude' || agent.cliPreset === 'kscc';
+  const supported = agent.cliPreset === 'claude';
   return supported
     ? '工具级权限中继已开启：危险工具调用会先推送到聊天'
-    : '该预设不支持工具级中继，只会走运行前审批；需要逐次工具授权请改用 kscc / Claude Code';
+    : '该预设不支持工具级中继，只会走运行前审批；需要逐次工具授权请改用 Claude Code';
 }
 
 type ContextStatus = 'normal' | 'compacted' | 'pending';

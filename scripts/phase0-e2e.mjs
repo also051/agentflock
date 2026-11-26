@@ -253,7 +253,7 @@ async function testFreshDatabase() {
     check('总部消息路由到总助', globalSent?.agent?.agentRole === 'global_assistant');
     check('总助运行来源为 user', globalSent?.run?.origin === 'user');
 
-    // 直接置为 running，模拟 Bridge 正在执行（不真正启动 kscc）
+    // 直接置为 running，模拟 Bridge 正在执行（不真正启动 CLI）
     const db = new DatabaseSync(path.join(dataDir, 'app.db'));
     const globalRunToken = db.prepare('SELECT run_token FROM runs WHERE id = ?').get(globalSent.run.id).run_token;
     db.prepare("UPDATE runs SET status = 'running', started_at = ? WHERE id = ?").run(Date.now(), globalSent.run.id);
@@ -495,13 +495,13 @@ async function testLegacyMigration() {
       `INSERT INTO agents (id, room_id, name, role, command, bridge_id, is_secretary, depth, created_at)
        VALUES (?,?,?,?,?,?,?,?,?)`,
     )
-    .run('a-secretary', 'r1', '秘书', '首席秘书', 'kscc -p', 'b1', 1, 0, t);
+    .run('a-secretary', 'r1', '秘书', '首席秘书', 'claude -p', 'b1', 1, 0, t);
   legacy
     .prepare(
       `INSERT INTO agents (id, room_id, name, role, command, bridge_id, is_secretary, depth, created_at)
        VALUES (?,?,?,?,?,?,?,?,?)`,
     )
-    .run('a-expert', 'r1', '老专家', '专家', 'kscc -p', 'b1', 0, 1, t);
+    .run('a-expert', 'r1', '老专家', '专家', 'claude -p', 'b1', 0, 1, t);
   legacy
     .prepare(
       `INSERT INTO runs (id, room_id, agent_id, agent_name, prompt, status, created_at, started_at)

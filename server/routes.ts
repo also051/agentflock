@@ -112,7 +112,7 @@ import type {
 const MAX_MESSAGE_LENGTH = 20_000;
 const MAX_ATTACHMENTS = 4;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
-const CLI_PRESETS: CliPreset[] = ['claude', 'codex', 'kscc', 'custom'];
+const CLI_PRESETS: CliPreset[] = ['claude', 'codex', 'dsh', 'custom'];
 const PERMISSION_LEVELS: PermissionLevel[] = ['read', 'workspace', 'full'];
 const APPROVAL_MODES: ApprovalMode[] = ['never', 'risky', 'always'];
 const MEMORY_KINDS: MemoryKind[] = [

@@ -1,6 +1,6 @@
 // ============================================================
 // 群栖 · 共享类型契约（前后端唯一事实来源）
-// 定位：手机/电脑与 Codex、Claude Code、kscc、DeepSeek Harness 等
+// 定位：手机/电脑与 Claude Code、Codex、DeepSeek Harness 等
 // CLI Agent 通过 Bridge 接入同一个群聊，远程指挥与协作。
 // ============================================================
 
@@ -53,7 +53,7 @@ export interface BridgeWithToken extends Bridge {
 export type AgentStatus = 'idle' | 'running' | 'offline' | 'error' | 'pending_approval';
 
 /** CLI 预设：用于自动生成权限参数 */
-export type CliPreset = 'claude' | 'codex' | 'kscc' | 'custom';
+export type CliPreset = 'claude' | 'codex' | 'dsh' | 'custom';
 
 /**
  * Agent 角色：权限判断以此为准，depth 只表示执行嵌套。
@@ -92,7 +92,7 @@ export interface Agent {
    * 命令模板：在 Bridge 所在电脑上执行。
    * - 不含 {{prompt}}：prompt 通过 stdin 传入（推荐，最安全）
    * - 含 {{prompt}}：prompt 作为命令行参数替换（支持基本转义）
-   * 例：claude -p / codex exec - / kscc -p / dsh {{prompt}}
+   * 例：claude -p / codex exec - / claude -p / dsh {{prompt}}
    */
   command: string;
   /** 执行目录，留空为 Bridge 当前目录 */
@@ -127,7 +127,7 @@ export interface Agent {
   maxOutputKb: number;
   /**
    * 工具级权限中继：开启后 CLI 每次需要授权的工具调用都会推送到聊天，
-   * 由用户点「允许/拒绝」。需要 CLI 支持 --permission-prompt-tool（Claude Code / kscc）。
+   * 由用户点「允许/拒绝」。需要 CLI 支持 --permission-prompt-tool（Claude Code）。
    */
   permissionRelay: boolean;
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 群栖 · Bridge
- * 在运行 CLI Agent（Codex / Claude Code / kscc / DeepSeek Harness 等）的电脑上执行，
+ * 在运行 CLI Agent（Claude Code / Codex / DeepSeek Harness 等）的电脑上执行，
  * 与 Hub 建立长连接，接收远程指令、启动子进程、流式回传结果。
  *
  * 用法：
@@ -154,7 +154,7 @@ const MCP_SCRIPT = fileURLToPath(new URL('./mcp-permission.mjs', import.meta.url
 const SEND_IMAGE_CLI = fileURLToPath(new URL('./send-image.mjs', import.meta.url));
 /** 测试或隔离环境可覆盖临时配置目录 */
 const MCP_CONFIG_DIR = process.env.AGENT_GROUP_MCP_DIR || path.join(os.tmpdir(), 'agent-group-mcp');
-/** kscc / Claude Code 只接受合法 UUID */
+/** Claude Code 只接受合法 UUID */
 const SESSION_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 /** 生成一次性的 MCP 配置，把工具级授权请求转给 Hub（只包含本次运行令牌） */
@@ -331,7 +331,7 @@ async function startRun(cmd: RunCmd): Promise<void> {
           '5. 不代替用户批准权限或审批，只做提醒。',
           '6. 用户问及全局状态时，先读再答，并标注信息来源房间。',
         ].join('\n')
-      : '[总助工具不可用] 当前运行没有启用工具级权限中继（或 CLI 预设不支持），你无法读取任何房间的实时数据。请如实告诉用户去「成员 → 编辑 → 工具级权限中继」开启（kscc / Claude Code），不要编造房间状态、运行数量或审批情况。'
+      : '[总助工具不可用] 当前运行没有启用工具级权限中继（或 CLI 预设不支持），你无法读取任何房间的实时数据。请如实告诉用户去「成员 → 编辑 → 工具级权限中继」开启（Claude Code），不要编造房间状态、运行数量或审批情况。'
     : '';
 
   // 闲聊模式：这一轮没有用户消息，是总助自己主动开口。

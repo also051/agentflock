@@ -85,8 +85,9 @@ npm run bridge -- --hub http://127.0.0.1:8787 --token <BridgeToken> --name 我�
 
 | CLI | 命令 | 说明 |
 |---|---|---|
-| Claude Code | `claude -p` | 推荐；支持工具级授权中继与会话续接 |
-| Codex | `codex exec -` | 不支持中继，仅有运行前审批 |
+| Claude Code | `claude -p` | **默认预设**；支持工具级授权中继与会话续接 |
+| Codex | `codex exec -` | 不支持中继与续接，仅有运行前审批 |
+| DeepSeek Harness | `dsh headless {{prompt}}` | 一次性执行后退出；不支持中继与续接 |
 | 自定义 | 任意一次性命令 | 用 `{{prompt}}` 占位符可指定提示词位置 |
 
 > 命令必须是一次性执行完就退出的（带 `-p` / `exec`），**不要**填会进入交互界面的裸 `claude` 或 `codex`，否则会一直卡在等待输入。
