@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+:root {
+  --accent: #6366F1;
+  --user-bubble: #10B981;
+  --app-bg: #F2F4F7;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --border-soft: #e2e8f0;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #F2F4F7;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 移动端：避免整页回弹，聊天区自己滚动 */
+  overscroll-behavior: none;
+  caret-color: var(--accent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.22);
+  color: #111827;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+/* 细滚动条：全局与 .scrollbar-thin 一致 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+}
+
+*::-webkit-scrollbar,
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track,
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb,
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.5);
+  background-clip: padding-box;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.72);
+  background-clip: padding-box;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+}
+
+/* 动画 */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.24s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+.animate-blink {
+  animation: blink 1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-pulse-dot,
+  .animate-blink {
+    animation: none;
+  }
+}
+
+/* Markdown 正文 */
+.md-body {
+  color: #1e293b;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.md-body > :first-child {
+  margin-top: 0;
+}
+
+.md-body > :last-child {
+  margin-bottom: 0;
+}
+
+.md-body p {
+  margin: 0 0 0.75em;
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3,
+.md-body h4,
+.md-body h5,
+.md-body h6 {
+  margin: 1.35em 0 0.55em;
+  color: var(--text-primary);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.md-body h1 {
+  font-size: 1.5em;
+}
+
+.md-body h2 {
+  font-size: 1.3em;
+}
+
+.md-body h3 {
+  font-size: 1.15em;
+}
+
+.md-body h4 {
+  font-size: 1.05em;
+}
+
+.md-body h5,
+.md-body h6 {
+  font-size: 1em;
+}
+
+.md-body strong {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.md-body em {
+  color: #475569;
+}
+
+.md-body ul,
+.md-body ol {
+  margin: 0.5em 0 0.85em;
+  padding-left: 1.45em;
+}
+
+.md-body ul {
+  list-style: disc;
+}
+
+.md-body ol {
+  list-style: decimal;
+}
+
+.md-body li {
+  margin: 0.25em 0;
+  padding-left: 0.15em;
+}
+
+.md-body li > ul,
+.md-body li > ol {
+  margin: 0.3em 0;
+}
+
+.md-body li::marker {
+  color: #94a3b8;
+}
+
+.md-body code {
+  padding: 0.12em 0.38em;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  background: #f1f5f9;
+  color: #334155;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+
+.md-body pre {
+  margin: 0.8em 0 1em;
+  padding: 14px 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.md-body pre code {
+  display: block;
+  min-width: max-content;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: inherit;
+  white-space: pre;
+}
+
+.md-body pre::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.38);
+}
+
+.md-body table {
+  display: block;
+  width: 100%;
+  margin: 0.8em 0 1em;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border-collapse: collapse;
+  font-size: 0.93em;
+}
+
+.md-body th,
+.md-body td {
+  padding: 7px 10px;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.md-body th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.md-body tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.md-body blockquote {
+  margin: 0.8em 0;
+  padding: 0.55em 0.85em;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.md-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.md-body a {
+  color: #4f46e5;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(79, 70, 229, 0.4);
+  text-underline-offset: 0.16em;
+}
+
+.md-body a:hover {
+  color: #4338ca;
+  text-decoration-color: currentColor;
+}
+
+.md-body hr {
+  margin: 1.25em 0;
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.md-body img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.md-body input[type="checkbox"] {
+  width: 0.95em;
+  height: 0.95em;
+  margin: 0 0.42em 0.15em 0;
+  vertical-align: middle;
+  accent-color: var(--accent);
+}
+
+/* ============================================================
+   移动端适配
+   ============================================================ */
+
+/* 刘海屏 / 底部指示条安全区：只加在 App 根节点，固定弹层各自补 */
+.app-shell {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+button,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 手机端把带 title 的图标/操作按钮统一扩到 44px 触达 */
+@media (max-width: 767px) {
+  button[title],
+  [role='button'][title] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* 消息正文保持可选中 */
+.md-body,
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* iOS 聚焦输入框时若字号小于 16px 会自动放大页面，这里统一兜底 */
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* 移动端长内容惯性滚动 */
+.md-body,
+.scrollbar-thin {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 深色代码块内的选中颜色（浅色底上保持可读） */
+.md-body pre ::selection,
+.md-body pre::selection {
+  background: rgba(129, 140, 248, 0.45);
+  color: #ffffff;
+}

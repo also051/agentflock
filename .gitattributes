@@ -1,0 +1,21 @@
+# 统一换行符，避免 Windows / macOS 贡献者互相制造全文件 diff
+* text=auto eol=lf
+
+# 明确按二进制处理的文件
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.svg text
+*.apk binary
+*.jar binary
+*.db binary
+*.woff binary
+*.woff2 binary
+
+# 不同平台的脚本
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf

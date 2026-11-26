@@ -1,0 +1,90 @@
+{
+  "name": "agent-group",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "自托管的 Agent 通讯层：用手机或浏览器与本机的 Claude Code / Codex 等 CLI Agent 群聊协作",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "self-hosted",
+    "local-first",
+    "mcp",
+    "sse",
+    "sqlite",
+    "agent-orchestration"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/also051/agent-group.git"
+  },
+  "bugs": {
+    "url": "https://github.com/also051/agent-group/issues"
+  },
+  "homepage": "https://github.com/also051/agent-group#readme",
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test:phase0": "node scripts/phase0-e2e.mjs",
+    "test:auth": "node scripts/auth-e2e.mjs",
+    "test:events": "node scripts/events-e2e.mjs",
+    "test:mobile-ui": "node scripts/mobile-ui-e2e.mjs",
+    "test:push": "node scripts/push-e2e.mjs",
+    "test:bridge": "node scripts/bridge-reconnect-e2e.mjs",
+    "test:memory": "node scripts/memory-e2e.mjs",
+    "test:memory-ui": "node scripts/memory-ui-e2e.mjs",
+    "test:memory-semantic": "node scripts/memory-semantic-e2e.mjs",
+    "test:proposal": "node scripts/proposal-e2e.mjs",
+    "test:proposal-ui": "node scripts/proposal-ui-e2e.mjs",
+    "test:proactive": "node scripts/proactive-e2e.mjs",
+    "test:proactive-ui": "node scripts/proactive-ui-e2e.mjs",
+    "test:summary": "node scripts/session-summary-e2e.mjs",
+    "test:summary-ui": "node scripts/session-summary-ui-e2e.mjs",
+    "test:stats": "node scripts/stats-e2e.mjs",
+    "test:stats-ui": "node scripts/stats-ui-e2e.mjs",
+    "test:ui": "node scripts/overview-ui-e2e.mjs",
+    "start": "tsx server/index.ts",
+    "embedding": "node scripts/start-embedding.mjs",
+    "bridge": "tsx bridge/cli.ts"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "lucide-react": "^0.468.0",
+    "multer": "^2.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^9.0.3",
+    "remark-gfm": "^4.0.0",
+    "web-push": "^4.0.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/web-push": "^3.6.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "puppeteer-core": "^25.17.0",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}
