@@ -5,6 +5,8 @@
 > 文档位置：`docs/global-secretary-plan.md`
 > 修订说明：v1.1 吸收两轮评审；v1.2 记录 Phase 0；v1.3 记录 Phase 1A；v1.4 记录 Phase 1B；v1.5 记录 Phase 2（调度器、异步提案、信任中心、跨房间执行、打断）；v1.6 记录 Phase 3（哨兵、检查点、主动判断、投递、学习、房间可读性）；v1.7 记录 Phase 3.5（滚动摘要、会话压缩、手动压缩）。
 > 验收：`test:phase0`（58）、`test:bridge`（13）、`test:memory`（45）、`test:memory-ui`（16）、`test:proposal`（30）、`test:proposal-ui`（10）、`test:ui`（11）、`test:proactive`（28）、`test:proactive-ui`（17）、`test:summary`（16）、`test:summary-ui`（11）全部通过（共 255 项），均使用临时数据目录，不触碰 `data/app.db`。
+>
+> **备注（后续修订）**：本文写于默认 CLI 为 `kscc -p` 的时期，文中出现的 `kscc -p` 指"当时自动创建 Agent 所用的默认命令"。现在默认命令由 `server/permissions.ts` 的 `DEFAULT_AGENT_COMMAND` / `DEFAULT_AGENT_PRESET` 决定（当前 `claude -p` / `claude`），其余设计不变。
 
 ---
 

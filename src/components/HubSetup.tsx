@@ -74,7 +74,7 @@ export function HubSetup(): React.ReactElement {
           />
         </div>
         <p className="mt-2 text-[10px] leading-relaxed text-slate-400">
-          例如：<code className="rounded bg-slate-100 px-1 py-0.5">https://<机器名>.<tailnet>.ts.net</code>
+          例如：<code className="rounded bg-slate-100 px-1 py-0.5">{'https://<机器名>.<tailnet>.ts.net'}</code>
         </p>
 
         {error && (

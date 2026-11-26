@@ -490,7 +490,7 @@ async function handle(message) {
           {
             name: 'spawn_agent',
             description:
-              '创建一个子 Agent（统一使用 kscc -p，绑定到秘书所在的 Bridge）。同名已存在时直接复用。创建后可用 delegate 派活。',
+              '创建一个子 Agent（使用默认命令，当前 `claude -p`，绑定到秘书所在的 Bridge）。同名已存在时直接复用。创建后可用 delegate 派活。',
             inputSchema: {
               type: 'object',
               properties: {

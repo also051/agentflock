@@ -1,7 +1,7 @@
 # 群栖 · 产品与技术说明
 
 > 版本 v0.1 · 2026-11-19
-> 代码：`C:\ai聊天软件`（Node 26 + Express 4 + `node:sqlite` + React 19 + Vite）
+> 代码：`agentflock`（Node.js 24+ + Express 4 + `node:sqlite` + React 19 + Vite）
 > 规模：服务端 ≈ 15,500 行 TS，28 张表，394 项 E2E 测试
 
 ---

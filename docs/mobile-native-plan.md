@@ -667,7 +667,7 @@ GET /api/version
 
 **实施记录（2026-11-18）**：
 
-- 轻量构建工具链：便携 OpenJDK 21（华为镜像）+ Android cmdline-tools 20.0 + platform 36 / build-tools 36.0.0，安装到 `C:\AndroidBuild`；Gradle 8.14.3。非 ASCII 路径用 `android.overridePathCheck=true`。
+- 轻量构建工具链：便携 OpenJDK 21 + Android cmdline-tools + platform 36 / build-tools 36.0.0，安装到任意目录（设置 `ANDROID_HOME` 即可）；Gradle 8.14.3。非 ASCII 路径用 `android.overridePathCheck=true`。
 - Capacitor 8.6.2 本地壳（`webDir=dist`，`androidScheme=https`）；新增 `HubSetup` 配对页与 `agentflock:hub-base` 本地存储，`apiBase()` 支持绝对 Hub 地址。
 - 新增 `ForegroundSyncPlugin` + `NotificationService`（Java/OkHttp SSE）：保持 `/api/events` 长连，收到 Agent 回复/审批/澄清/提案/P0-P1 时发本地通知；通知点击打开对应房间。权限：`POST_NOTIFICATIONS`、`FOREGROUND_SERVICE_DATA_SYNC`、`WAKE_LOCK`。
 - 已构建 debug APK（约 7.8MB），通过 Tailscale 静态下载：`/agent-group-debug.apk`。
